@@ -31,3 +31,4 @@ Continues [meeting-notes.md](meeting-notes.md).
 - 2026-11-28 · About vs Why choose us · Jafar: "if you'd like to merge, then sure"; then "some design will work on desktop and… may not work for mobile… keep the desktop design as it is" · Decided: merged section (v3.1); phones get their own layout
 - 2026-11-28 · Two About copy edits and the step payoff strips · Jafar: "yes to both, start with the hero", "do what is best" · Decided: approved; build part 12 starting with the hero
 - 2026-11-28 · Pricing billing period · Jafar: "we do not need yearly system.only monthly" · Decided: monthly only; switch, yearly prices and "paid yearly" notes removed (site and `design.pen`)
+- 2026-11-28 · Hard truth fill · Jafar: the paragraphs "start animating" together, "they should… start from the top line… line by line" · Decided: one fill timeline for the whole letter, in reading order (topic § Motion)

@@ -124,29 +124,36 @@ function revealHeading(heading, delay = 0) {
 }
 
 /**
- * Scroll-linked text fill (Jafar, 2026-11-17; the Hard truth letter, 2026-11-28): each
- * paragraph's words stay in place and go from faint to full colour as the page scrolls,
- * and fade back when scrolling up. A line is done by the time it is 40% from the top; the
- * fill stops at the letter's "right order." The green highlight paints in as the fill
- * reaches its words. Only colour changes, never weight, so the lines never re-wrap.
+ * Scroll-linked text fill (Jafar, 2026-11-17; the Hard truth letter, 2026-11-28): the
+ * words stay in place and go from faint to full colour as the page scrolls, and fade back
+ * when scrolling up. One timeline runs through every paragraph of a [data-text-fill] block
+ * in reading order, so the fill moves line by line and never runs two paragraphs at once
+ * (Jafar, 2026-11-28); the last line is done by the time it is 40% from the top. The fill
+ * stops at the letter's "right order." The green highlight paints in as the fill reaches
+ * its words. Only colour changes, never weight, so the lines never re-wrap.
  */
-const FILL_TEXT = "[data-text-fill] > p";
+const FILL_BLOCK = "[data-text-fill]";
 const FILL_STAGGER = 0.1;
 
 function initTextFill() {
     const faint = getComputedStyle(document.documentElement).getPropertyValue("--color-text-unread").trim();
     if (!faint) return;
-    document.querySelectorAll(FILL_TEXT).forEach((text) => {
-        // Spans, and no aria changes: a screen reader reads the paragraph as written.
-        const { words } = SplitText.create(text, {
-            type: "words",
-            wordsClass: "fill-word",
-            tag: "span",
-            aria: "none",
-        });
+    document.querySelectorAll(FILL_BLOCK).forEach((block) => {
+        const paragraphs = [...block.querySelectorAll(":scope > p")];
+        if (!paragraphs.length) return;
+        // Spans, and no aria changes: a screen reader reads each paragraph as written.
+        const words = paragraphs.flatMap(
+            (text) =>
+                SplitText.create(text, {
+                    type: "words",
+                    wordsClass: "fill-word",
+                    tag: "span",
+                    aria: "none",
+                }).words,
+        );
         const full = words.map((word) => getComputedStyle(word).color);
         const tl = gsap.timeline({
-            scrollTrigger: { trigger: text, start: "top 85%", end: "bottom 40%", scrub: 0.4 },
+            scrollTrigger: { trigger: block, start: "top 75%", end: "bottom 40%", scrub: 0.4 },
         });
         tl.fromTo(
             words,
@@ -154,7 +161,7 @@ function initTextFill() {
             { color: (i) => full[i], ease: "none", duration: 0.5, stagger: FILL_STAGGER },
             0,
         );
-        text.querySelectorAll(".marked-text").forEach((mark) => {
+        block.querySelectorAll(".marked-text").forEach((mark) => {
             const own = words.filter((word) => mark.contains(word));
             if (!own.length) return;
             tl.fromTo(

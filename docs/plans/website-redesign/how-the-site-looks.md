@@ -35,7 +35,7 @@ badge, headline, description, Book a call and the Fiverr rating; the "You vs. us
 signature moments: a line draws through the three How it works steps as you scroll; the
 green highlight sweeps in behind heading words. The services section has no scroll-linked or sticky effect: only
 a chosen tab's content settles in. (Jafar, 2026-11-17) The Hard truth letter fills word by word from faint to full
-colour as you scroll (fades back going up; colour only), done by the time a line is 40% from the top; its heading stays sticky on desktop, no scroll lock; the green highlight paints "Being found… other half." as the fill reaches it; the fill stops at "right order." (Jafar, 2026-11-17; letter 2026-11-28) Smooth scrolling on desktop only; phones keep normal touch
+colour as you scroll, in reading order, one line after the next and never two paragraphs at once (Jafar, 2026-11-28) (fades back going up; colour only), done by the time a line is 40% from the top; its heading stays sticky on desktop, no scroll lock; the green highlight paints "Being found… other half." as the fill reaches it; the fill stops at "right order." (Jafar, 2026-11-17; letter 2026-11-28) Smooth scrolling on desktop only; phones keep normal touch
 scrolling. (Jafar, 2026-11-17) With reduced motion turned on, or with scripts off, everything shows still and in
 full.
 
