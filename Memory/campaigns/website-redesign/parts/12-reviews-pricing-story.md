@@ -1,8 +1,8 @@
 # 12 — Fiverr reviews, three price plans, and the "hard truth" story
 
 **Campaign:** website-redesign · **Reads:** the core in `docs/plans/website-redesign/plan.md`, then `how-the-site-looks.md` § Motion
-**Stage:** Build — paused by Jafar 2026-11-28 (claim released); design approved (v3 + v3.1)
-**Code:** on `main` (local commit, unpushed): hero + Reviews done; Hard truth, Pricing, About not started
+**Stage:** Build — claimed 2026-11-28 (session 2: Hard truth); design approved (v3 + v3.1)
+**Code:** on `main` (local commits, unpushed): hero, Reviews, Hard truth done; Pricing, About not started
 **Done when:** every piece of the approved design is built and checked at 390 and 1440 px, by keyboard, with scripts off and reduced motion
 
 ## Facts and decisions (2026-11-27/28)
@@ -26,21 +26,18 @@ icons, raised Growth, "Book a call" on all, the assurance strip; phones: sliders
 
 ## Next
 
-Built 2026-11-28: **hero** (`Rating.astro`; Fiverr + star in `abovethefold.svg`; worries loop removed) and
-**Reviews** (`_reviews.scss`; `swipe.js` moves the dots, the swipe is CSS scroll-snap; data order pairs cards of
-similar length). Next: **Hard truth** (replaces `#problem`; design already read — frames `W7ZFTQ`/`hvrD2`
-closed, `rKNBo`/`qvx54` open), then Pricing, About.
-
-Hard truth build plan: letter paras 24 px (desktop 32) weight 500, gap 22/30; highlight lines as `.marked-text`
-blocks; `initTextFill` per paragraph (`FILL_TEXT` → the letter paras); steps rendered open, folded by a new
-early-loaded `hard-truth.js` (it changes height, so not section-loaded): Step 1 peeks (250 px phone), fade,
-"Read the 3 steps, in order" button (`aria-expanded`, focus to Step 1 on open), closing lines only when open.
-Desktop ≥1200: aside 500 px sticky (heading; rail of the 3 steps appears once open and lights the step in view).
-Card sizes: phone padding 26/22, H3 24, lead-in/P `fs-base`; desktop padding 36/40, H3 30, P `fs-md`; payoff
-strip `primary-soft`, `lu-circle-check`, label 16/700 primary.
+Built 2026-11-28: **hero** (`Rating.astro`), **Reviews** (`_reviews.scss`, `swipe.js`) and **Hard truth**
+(`#hard-truth` replaces `#problem`: `hardTruth` in `data.js`, `_hard-truth.scss`, early-loaded `hard-truth.js` folds
+the steps and lights the desktop rail; `motion.js` fills `[data-text-fill] > p` by colour from the new
+`--color-text-unread` token and paints the highlight as the fill reaches it). The desktop column stays 500 px + letter
+when open (the open frame's 400/764 would re-wrap the letter already read). Left unused, not deleted:
+`_problem.scss` and the `problem` export. Next: **Pricing** (frames `Romwo`/`Thiv5`), then **About** (v3.1).
 
 ## Proof
 
 - 2026-11-28, Playwright on `astro preview` (scratchpad, not kept), build passes, no console errors. Hero:
   390/768/1440 match v3; Tab order and focus rings fine (desktop tab order ≠ visual order). Reviews: matches v3;
   dots follow the swipe; arrow keys scroll the track; scripts off, all six cards show and swipe.
+- Hard truth, same setup: 390/1024/1200/1440 match the frames; Enter on the button opens, focus goes to Step 1,
+  button hidden, closing lines show, rail lights; scripts off, all steps and closing lines show with no button;
+  reduced motion, no split, full colour, opens without the transition.

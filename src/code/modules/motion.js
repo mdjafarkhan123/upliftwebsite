@@ -5,7 +5,8 @@
  *
  * - Smooth scrolling on desktop only (Lenis); phones keep native touch scrolling.
  * - Headings reveal line by line; the green highlight sweeps in behind marked words.
- * - The problem statement fills word by word from faded to full colour as you scroll.
+ * - The Hard truth letter fills word by word from faint to full colour as you scroll;
+ *   its green highlight paints in as the fill reaches it.
  * - Cards and supporting text rise in as they reach the viewport.
  * - Buttons follow the cursor slightly (fine pointers only).
  * - Hero (v3): no motion of its own; it paints at once, without waiting for this module.
@@ -123,31 +124,52 @@ function revealHeading(heading, delay = 0) {
 }
 
 /**
- * Scroll-linked text fill (Jafar, 2026-11-17): the words stay in place and go from
- * faded to full colour as the page scrolls, and fade back when scrolling up.
- * Only colour changes, never weight, so the lines never re-wrap.
+ * Scroll-linked text fill (Jafar, 2026-11-17; the Hard truth letter, 2026-11-28): each
+ * paragraph's words stay in place and go from faint to full colour as the page scrolls,
+ * and fade back when scrolling up. A line is done by the time it is 40% from the top; the
+ * fill stops at the letter's "right order." The green highlight paints in as the fill
+ * reaches its words. Only colour changes, never weight, so the lines never re-wrap.
  */
-const FILL_TEXT = "#problem-heading";
+const FILL_TEXT = "[data-text-fill] > p";
+const FILL_STAGGER = 0.1;
 
 function initTextFill() {
+    const faint = getComputedStyle(document.documentElement).getPropertyValue("--color-text-unread").trim();
+    if (!faint) return;
     document.querySelectorAll(FILL_TEXT).forEach((text) => {
-        const split = SplitText.create(text, { type: "words", wordsClass: "fill-word" });
-        gsap.fromTo(
-            split.words,
-            { opacity: 0.2 },
-            {
-                opacity: 1,
-                ease: "none",
-                stagger: 0.1,
-                scrollTrigger: { trigger: text, start: "top 85%", end: "bottom 40%", scrub: 0.4 },
-            },
+        // Spans, and no aria changes: a screen reader reads the paragraph as written.
+        const { words } = SplitText.create(text, {
+            type: "words",
+            wordsClass: "fill-word",
+            tag: "span",
+            aria: "none",
+        });
+        const full = words.map((word) => getComputedStyle(word).color);
+        const tl = gsap.timeline({
+            scrollTrigger: { trigger: text, start: "top 85%", end: "bottom 40%", scrub: 0.4 },
+        });
+        tl.fromTo(
+            words,
+            { color: faint },
+            { color: (i) => full[i], ease: "none", duration: 0.5, stagger: FILL_STAGGER },
+            0,
         );
+        text.querySelectorAll(".marked-text").forEach((mark) => {
+            const own = words.filter((word) => mark.contains(word));
+            if (!own.length) return;
+            tl.fromTo(
+                mark,
+                { backgroundSize: "0% 100%" },
+                { backgroundSize: "100% 100%", ease: "none", duration: own.length * FILL_STAGGER + 0.4 },
+                words.indexOf(own[0]) * FILL_STAGGER,
+            );
+        });
     });
 }
 
 function initHeadings() {
     const headings = document.querySelectorAll(
-        `main h2[id$='-heading']:not(.technology__label):not(.reviews__heading):not(${FILL_TEXT})`,
+        "main h2[id$='-heading']:not(.technology__label):not(.reviews__heading)",
     );
     headings.forEach((heading) => {
         gsap.set(heading, { opacity: 0 });
@@ -170,7 +192,8 @@ const RISE = [
     ".reviews__proof",
     ".reviews__card",
     "main .badge:not(.hero .badge)",
-    ".problem__card",
+    ".hard-truth__step",
+    ".hard-truth__more",
     ".projects__description",
     ".projects__item",
     ".projects__more",

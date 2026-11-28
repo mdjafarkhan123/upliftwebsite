@@ -9,7 +9,7 @@ import homeStyle from "../styles/pages/home/home.scss?url";
 import { publicSite, hero, brandLogo, rating, reviews } from "../data/data.js";
 import { process as processData, pricing } from "../data/data.js";
 import { projects } from "../data/data.js";
-import { problem, services } from "../data/data.js";
+import { hardTruth, services } from "../data/data.js";
 // Services: each point's <strong> part becomes its title (services section).
 const splitPoint = (html) => {
     const match = html.match(
@@ -217,32 +217,113 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
         </div>
     </section>
 
-    <!-- SECTION: problem -->
-    <section id="problem" class="problem" aria-labelledby="problem-heading">
-        <div class="problem__wrapper container">
-            <div class="problem__statement">
-                <Badge title={problem.badge} tone="soft" />
-                <h2 id="problem-heading" class="problem__title">
-                    {problem.title}{" "}
-                    <span class="problem__highlight">{problem.highlight}</span>
-                </h2>
+    <!-- SECTION: hard truth (v3): Jafar's letter, word for word. It fills word by word as you
+         scroll (motion.js); hard-truth.js folds the three steps behind a button, so with
+         scripts off they show open. From 1200px the heading stays in view beside the letter,
+         and once the steps are open a rail under it shows which steps you have reached. -->
+    <section id="hard-truth" class="hard-truth" aria-labelledby="hard-truth-heading">
+        <div class="hard-truth__wrapper container">
+            <div class="hard-truth__aside">
+                <div class="hard-truth__heading">
+                    <Badge title={hardTruth.badge} />
+                    <h2 id="hard-truth-heading" class="hard-truth__title">
+                        {hardTruth.title}<br />
+                        <span class="hard-truth__title-soft">{hardTruth.titleSoft}</span>
+                    </h2>
+                </div>
+                <ol class="hard-truth__rail" aria-hidden="true" data-hard-truth-rail>
+                    {hardTruth.steps.map((step, i) => (
+                        <li class="hard-truth__rail-step">
+                            <span class="hard-truth__rail-number">{i + 1}</span>
+                            {step.name}
+                        </li>
+                    ))}
+                </ol>
             </div>
-            <ul class="problem__list">
-                {problem.items.map((item, i) => (
-                    <li class="problem__card">
-                        <div class="problem__card-top">
-                            <span class="problem__tile" aria-hidden="true">
-                                <Icon name={item.icon} />
-                            </span>
-                            <span class="problem__number" aria-hidden="true">
-                                {pad(i)}
-                            </span>
-                        </div>
-                        <h3 class="problem__card-title">{item.title}</h3>
-                        <p class="problem__card-text">{item.description}</p>
-                    </li>
-                ))}
-            </ul>
+            <div class="hard-truth__letter">
+                <div class="hard-truth__hook" data-text-fill>
+                    {hardTruth.letter.map((para) => (
+                        <p class="hard-truth__para">
+                            {Array.isArray(para)
+                                ? para.map((line, i) => (
+                                      <>
+                                          {i > 0 && " "}
+                                          <span class="hard-truth__line">{line}</span>
+                                      </>
+                                  ))
+                                : para}
+                        </p>
+                    ))}
+                    <p class="hard-truth__para hard-truth__marks">
+                        {hardTruth.marks.map((mark, i) => (
+                            <>
+                                {i > 0 && " "}
+                                <span class="hard-truth__mark">
+                                    <span class="marked-text">{mark}</span>
+                                </span>
+                            </>
+                        ))}
+                    </p>
+                    <p class="hard-truth__para">{hardTruth.after}</p>
+                </div>
+                <div class="hard-truth__fold" data-hard-truth>
+                    <div class="hard-truth__peek" data-hard-truth-peek>
+                        <ol id="hard-truth-steps" class="hard-truth__steps">
+                            {hardTruth.steps.map((step, i) => (
+                                <li
+                                    class:list={[
+                                        "hard-truth__step",
+                                        { "hard-truth__step--wide": step.parts },
+                                    ]}
+                                    data-hard-truth-step
+                                >
+                                    <h3 id={`hard-truth-step-${i + 1}`} class="hard-truth__step-title">
+                                        {step.title}
+                                    </h3>
+                                    {step.parts && (
+                                        <div class="hard-truth__parts">
+                                            {step.parts.map((part) => (
+                                                <div class="hard-truth__part">
+                                                    <p class="hard-truth__lead">{part.lead}</p>
+                                                    {part.text.map((text) => (
+                                                        <p class="hard-truth__text">{text}</p>
+                                                    ))}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                    {step.text && <p class="hard-truth__text">{step.text}</p>}
+                                    {step.then && <p class="hard-truth__then">{step.then}</p>}
+                                    {step.payoff && (
+                                        <p class="hard-truth__payoff">
+                                            <Icon name="lu-circle-check" src="sprite" aria-hidden="true" />
+                                            {step.payoff}
+                                        </p>
+                                    )}
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                    <button
+                        type="button"
+                        class="hard-truth__more btn btn--secondary"
+                        aria-controls="hard-truth-steps"
+                        aria-expanded="false"
+                        data-hard-truth-open
+                        hidden
+                    >
+                        <span class="btn__text">{hardTruth.open}</span>
+                        <span class="btn__icon" aria-hidden="true">
+                            <Icon name="lu-arrow-down" />
+                        </span>
+                    </button>
+                </div>
+                <div class="hard-truth__closing" data-hard-truth-closing>
+                    {hardTruth.closing.map((line) => (
+                        <p class="hard-truth__closing-line">{line}</p>
+                    ))}
+                </div>
+            </div>
         </div>
     </section>
 

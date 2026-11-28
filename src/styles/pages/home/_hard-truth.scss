@@ -1,0 +1,427 @@
+@use "../../utils" as *;
+
+/* Hard truth (v3, Jafar 2026-11-27): his letter, then its three steps. hard-truth.js folds
+   the steps (.is-folded: Step 1 peeks under a fade, closing lines wait) and opens them
+   (.is-open). Phones stack everything; from 1200px the heading sits beside the letter and
+   stays in view, with the step rail under it once the steps are open. */
+.hard-truth {
+    --hard-truth-mark-pad: 0.32em;
+    padding-top: var(--space-fluid-2xl);
+
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+    }
+
+    &__aside,
+    &__letter {
+        max-width: 760px;
+    }
+
+    &__aside {
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+    }
+
+    &__heading {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-sm);
+    }
+
+    &__title {
+        line-height: 1.1;
+    }
+
+    &__title-soft {
+        color: var(--color-text-dark);
+    }
+
+    /* Step rail: desktop only, once the steps are open. */
+    &__rail {
+        display: none;
+    }
+
+    &__letter {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(5.6rem, 4.709rem + 2.286vw, 8rem);
+    }
+
+    &__hook {
+        --hard-truth-gap: clamp(2.2rem, 1.903rem + 0.762vw, 3rem);
+        display: flex;
+        flex-direction: column;
+        gap: var(--hard-truth-gap);
+    }
+
+    &__para {
+        color: var(--color-secondary);
+        font-size: clamp(2.4rem, 2.103rem + 0.762vw, 3.2rem);
+        font-weight: 500;
+        letter-spacing: -0.018em;
+        line-height: 1.3;
+    }
+
+    // An array paragraph: separate lines on phones, one paragraph on desktop.
+    &__line {
+        display: block;
+
+        & + & {
+            margin-top: var(--hard-truth-gap);
+        }
+    }
+
+    &__marks {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    // The highlight hangs left of the text column, so its words line up with the letter.
+    &__mark {
+        margin-left: calc(-1 * var(--hard-truth-mark-pad));
+
+        .marked-text {
+            padding: 0.04em var(--hard-truth-mark-pad) 0.1em;
+            border-radius: var(--round-xs);
+        }
+    }
+
+    /* The steps */
+    &__fold {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+
+    &__peek {
+        position: relative;
+
+        // Fades Step 1 out while the steps are folded.
+        &::after {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 140px;
+            background: linear-gradient(
+                rgb(255 255 255 / 0%),
+                var(--color-background)
+            );
+            content: "";
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+        }
+    }
+
+    &.is-folded &__peek {
+        max-height: 250px;
+        overflow: hidden;
+
+        &::after {
+            opacity: 1;
+        }
+    }
+
+    &.is-folded &__closing {
+        display: none;
+    }
+
+    &__steps {
+        display: grid;
+        gap: var(--space-sm);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__step {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 26px 22px 22px;
+        border-radius: var(--round-xl);
+        background: var(--color-offwhite);
+    }
+
+    &__step-title {
+        font-size: var(--fs-xl);
+        line-height: 1.15;
+
+        // Focused when the steps open; it is not a control.
+        &:focus {
+            outline: none;
+        }
+    }
+
+    &__part {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-block: 18px;
+
+        &:first-child {
+            padding-top: 0;
+        }
+
+        & + & {
+            border-top: 1px solid var(--color-border);
+        }
+
+        &:last-child {
+            padding-bottom: 0;
+        }
+    }
+
+    &__lead {
+        color: var(--color-secondary);
+        font-size: var(--fs-base);
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    &__text {
+        font-size: var(--fs-base);
+        line-height: 1.65;
+    }
+
+    &__then {
+        color: var(--color-secondary);
+        font-size: var(--fs-md);
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    // The last line of a step: what Uplift does about it.
+    &__payoff {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px var(--space-sm);
+        border-radius: var(--round-md);
+        background: var(--color-primary-soft);
+        color: var(--color-primary);
+        font-size: var(--fs-base);
+        font-weight: 700;
+        line-height: 1.2;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    &__more {
+        width: 100%;
+        min-height: 52px;
+
+        // .btn sets a display, which would beat the hidden attribute.
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__closing {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xsm);
+        padding-top: 48px;
+    }
+
+    &__closing-line {
+        color: var(--color-text-dark);
+        font-size: var(--fs-lg);
+        font-weight: 500;
+        line-height: 1.45;
+
+        &:first-child {
+            color: var(--color-secondary);
+            font-weight: 600;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &__peek {
+            transition: max-height 0.6s var(--ease-out);
+        }
+    }
+
+    @include respond-to("tablet") {
+        &__heading {
+            gap: var(--space-md);
+        }
+
+        &__marks {
+            gap: 6px;
+        }
+
+        &__mark .marked-text {
+            border-radius: var(--round-sm);
+        }
+
+        &__fold {
+            align-items: flex-start;
+            gap: 28px;
+        }
+
+        &__peek {
+            width: 100%;
+
+            &::after {
+                height: 180px;
+            }
+        }
+
+        &.is-folded &__peek {
+            max-height: 300px;
+        }
+
+        &__steps {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-md);
+        }
+
+        &__step {
+            gap: var(--space-lg);
+            padding: var(--space-xl);
+        }
+
+        &__step-title {
+            font-size: 2.6rem;
+        }
+
+        // Step 1 spans the row; steps 2 and 3 share the next.
+        &__step--wide {
+            grid-column: 1 / -1;
+            padding: 36px var(--space-3xl);
+
+            .hard-truth__step-title {
+                font-size: 3rem;
+            }
+        }
+
+        &__part {
+            gap: var(--space-2xsm);
+            padding-block: 22px;
+        }
+
+        &__lead,
+        &__text {
+            font-size: var(--fs-md);
+        }
+
+        &__then {
+            font-size: var(--fs-lg);
+        }
+
+        &__payoff {
+            padding: 15px 18px;
+        }
+
+        &__more {
+            width: auto;
+            min-height: 42px;
+        }
+
+        &__closing-line {
+            font-size: var(--fs-xl);
+        }
+    }
+
+    @include respond-to("desktop") {
+        &__wrapper {
+            display: grid;
+            grid-template-columns: 500px minmax(0, 1fr);
+            align-items: start;
+            column-gap: clamp(64px, 28.33vw - 276px, 132px);
+        }
+
+        &__aside {
+            position: sticky;
+            top: calc(80px + var(--space-3xl));
+        }
+
+        &__line {
+            display: inline;
+
+            & + & {
+                margin-top: 0;
+            }
+        }
+
+        &.is-open &__rail {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin: 0;
+            padding: 28px 0 0;
+            border-top: 1px solid var(--color-border-light);
+            list-style: none;
+        }
+
+        &__rail-step {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--color-text-subtle);
+            font-size: var(--fs-base);
+            font-weight: 500;
+            line-height: 1.2;
+            transition: color var(--transition);
+
+            // The dot.
+            &::before {
+                width: 12px;
+                height: 12px;
+                flex-shrink: 0;
+                border: 1px solid var(--color-border);
+                border-radius: 50%;
+                background: var(--color-white);
+                content: "";
+                transition:
+                    background var(--transition),
+                    border-color var(--transition);
+            }
+
+            // The line down to the next step.
+            &:not(:last-child)::after {
+                position: absolute;
+                top: calc(100% + 6px);
+                left: 5.5px;
+                width: 1px;
+                height: 28px;
+                background: var(--color-border);
+                content: "";
+                transition: background var(--transition);
+            }
+
+            &.is-reached {
+                color: var(--color-secondary);
+                font-weight: 600;
+
+                &::before,
+                &::after {
+                    border-color: var(--color-brand-bright);
+                    background: var(--color-brand-bright);
+                }
+            }
+        }
+
+        &__rail-number {
+            color: var(--color-text-subtle);
+            font-size: var(--fs-xsm);
+            font-weight: 600;
+
+            .is-reached & {
+                color: var(--color-primary);
+            }
+        }
+    }
+}

@@ -200,6 +200,77 @@ export const problem = {
     ],
 };
 
+/**
+ * Hard truth (v3, Jafar 2026-11-27): his letter, word for word
+ * (docs/redesign/hard-truth-original.md). Never shorten or rephrase it; only the steps may
+ * fold behind `open`. It replaces the problem section. The letter fills word by word as you
+ * scroll, up to "right order." (motion.js); an array paragraph is one paragraph on desktop
+ * and separate lines on phones. `name` labels a step in the desktop step rail.
+ */
+export const hardTruth = {
+    badge: "Hard truths for contractors",
+    title: "Know the hard truth.",
+    titleSoft: "Understand what your business needs next.",
+    letter: [
+        [
+            "Being good at what you do isn’t enough to keep your business growing.",
+            "Here’s the hard truth, and exactly what your next step should be.",
+        ],
+        "You’re a great contractor. You’re honest, and your work speaks for itself. Right now most of your jobs probably come from word of mouth, referrals, maybe knocking on doors. That works, but it’s only one way in.",
+        "When a homeowner needs a local contractor, the first thing they do is search online. And if they can't find you online, you're missing opportunities to get in front of potential customers in your local area. That's why you need a strong online presence by having a proper marketing system in place.",
+    ],
+    marks: [
+        "Being found is half the battle.",
+        "Being trusted is the other half.",
+    ],
+    after: "The good news is that marketing isn’t rocket science. It works best when you build it in the right order.",
+    open: "Read the 3 steps, in order",
+    steps: [
+        {
+            name: "Foundation",
+            title: "Step 1: Foundation",
+            parts: [
+                {
+                    lead: "Set up your Google Business Profile properly.",
+                    text: [
+                        "This is one of the most important places for local contractors to establish their online presence. Set up your profile correctly, optimize it for local searches, keep your business information updated, upload photos of your latest projects, and respond to customer reviews.",
+                        "And don't forget to consistently ask your satisfied customers to share their honest experiences through Google reviews. Your reputation matters.",
+                    ],
+                },
+                {
+                    lead: "A website that works.",
+                    text: [
+                        "It should be professional, fast and built to rank. It should also turn visitors into leads, with missed calls and form fills becoming text conversations on your phone so no lead slips away. Connect it to your Google Business Profile.",
+                    ],
+                },
+                {
+                    lead: "Social media.",
+                    text: [
+                        "Set up a Facebook page and post regularly. Short reels of your work do great.",
+                    ],
+                },
+            ],
+            then: "With this in place, you’re active, Google knows who you are, and homeowners can find you and trust you. Now stay consistent. It takes some time, and that’s normal.",
+            payoff: "We set all of this up for you",
+        },
+        {
+            name: "SEO",
+            title: "Step 2: SEO",
+            text: "Want Google and AI search to show you more often than your competitors? That’s what SEO does. It makes your presence louder.",
+            payoff: "We do this on the Pro plan",
+        },
+        {
+            name: "Paid ads",
+            title: "Step 3: Paid ads",
+            text: "Want leads faster? Ads put you at the top right away. But they work best on top of a solid foundation, not instead of one.",
+        },
+    ],
+    closing: [
+        "Step by step. Don’t skip ahead.",
+        "So what does UpliftContractor actually do, and do you even need us? Keep reading. The next section tells you straight.",
+    ],
+};
+
 export const reason = {
     badge: "Why choose us",
     icon: "arrow-right",

@@ -16,6 +16,10 @@ initNavSpy();
 if (document.querySelector(".projects")) {
     import("./modules/projects.js").then((module) => module.init?.());
 }
+// Hard truth: folds the letter's steps behind a button.
+if (document.querySelector(".hard-truth")) {
+    import("./modules/hard-truth.js").then((module) => module.init?.());
+}
 const faq = document.querySelector(".faq");
 if (faq) {
     import("./modules/accordion.js").then((module) => {
