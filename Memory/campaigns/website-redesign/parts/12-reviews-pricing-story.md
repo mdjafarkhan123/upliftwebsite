@@ -1,7 +1,7 @@
 # 12 — Fiverr reviews, three price plans, and the "hard truth" story
 
 **Campaign:** website-redesign · **Reads:** the core in `docs/plans/website-redesign/plan.md`, then `how-the-site-looks.md` § Motion
-**Stage:** Build — claimed 2026-11-28 (session 3: Pricing); design approved (v3 + v3.1)
+**Stage:** Build — all built; waits for Jafar's review (claim released 2026-11-28); design approved (v3 + v3.1)
 **Code:** on `main` (local commits, unpushed): hero, Reviews, Hard truth, Pricing, About done
 **Done when:** every piece of the approved design is built and checked at 390 and 1440 px, by keyboard, with scripts off and reduced motion
 
@@ -39,7 +39,7 @@ Next: Jafar reviews part 12 locally; then the done-check closes it.
 - 2026-11-28, Playwright on `astro preview`, build passes, no console errors. Hero and Reviews match v3 at
   390/768/1440, keyboard and scripts-off fine. Hard truth matches at 390–1440; button, focus, rail, scripts off
   and reduced motion checked.
-- About: 390/768/1024/1440 match `fn0w7`/`I7Wpm`, scripts off fine. Motion run blocked: `/tmp` (tmpfs) keeps
-  filling to 100% from outside this session, crashing headless Chrome.
+- About: 390/768/1024/1440 match `fn0w7`/`I7Wpm`, scripts off and motion fine. `/tmp` (tmpfs) fills to
+  100% now and then from outside the site, crashing headless Chrome; rerun when it frees.
 - Pricing: 390–1440 match `Thiv5`/`Romwo`; dots follow; switch by click and keyboard; scripts off shows monthly
   prices with yearly notes; motion and reduced motion fine.
