@@ -21,7 +21,7 @@ const splitPoint = (html) => {
 };
 const pad = (i) => String(i + 1).padStart(2, "0");
 import Accordion from "../components/Accordion.astro";
-import { about, reason, contractors, faq, cta } from "../data/data.js";
+import { about, contractors, faq, cta } from "../data/data.js";
 const bookingLink = publicSite.booking.url || publicSite.booking.fallbackUrl;
 // Trades split into equal sideways rows (contractors section).
 const tradesPerRow = Math.ceil(
@@ -988,34 +988,19 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
         </div>
     </section>
 
-    <!-- SECTION: about -->
+    <!-- SECTION: about (v3.1): why Uplift exists, merged with "Why choose us". The
+         statement and a text byline (no photo), then the promise and four reasons:
+         rows on phones, a 2x2 grid from 768px, four cards in a row from 1200px. -->
     <section id="about" class="about" aria-labelledby="about-heading">
         <div class="about__panel panel panel--dark">
             <div class="about__wrapper container">
-                <Badge title={about.badge} tone="dark" />
-                <h2 id="about-heading" set:html={about.title} />
-                <p class="about__lead">{about.lead}</p>
-                <div class="about__columns">
-                    <p class="about__body">{about.body}</p>
-                    <div class="about__aside">
-                        <ul
-                            class="about__system"
-                            aria-label={about.systemLabel}
-                        >
-                            {about.system.map((item) => (
-                                <li title={item.label}>
-                                    <Icon
-                                        name={item.icon}
-                                        src="sprite"
-                                        aria-hidden="true"
-                                    />
-                                    <span class="visually-hidden">
-                                        {item.label}
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
-                        <p class="about__closing">{about.closing}</p>
+                <div class="about__intro">
+                    <div class="about__heading">
+                        <Badge title={about.badge} tone="dark" />
+                        <h2 id="about-heading">{about.title}</h2>
+                    </div>
+                    <div class="about__story">
+                        <p class="about__statement">{about.statement}</p>
                         <p class="about__byline">
                             <span class="about__avatar" aria-hidden="true">
                                 {about.author.initials}
@@ -1027,29 +1012,22 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                         </p>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION: reason -->
-    <section id="why-us" class="reason" aria-labelledby="reason-heading">
-        <div class="reason__panel panel">
-            <div class="reason__wrapper container">
-                <Badge title={reason.badge} />
-                <h2 id="reason-heading" set:html={reason.title} />
-                <ul class="reason__list">
-                    {reason.content.map((item) => (
-                        <li class="reason__item">
-                            <span class="reason__icon" aria-hidden="true">
-                                <Icon name={item.icon} src="sprite" />
-                            </span>
-                            <div class="reason__text">
-                                <h3 class="reason__title">{item.title}</h3>
-                                <p>{item.description}</p>
-                            </div>
-                        </li>
-                    ))}
-                </ul>
+                <div class="about__promise">
+                    <p class="about__promise-text">{about.promise}</p>
+                    <ul class="about__reasons">
+                        {about.reasons.map((item) => (
+                            <li class="about__reason">
+                                <div class="about__reason-head">
+                                    <span class="about__reason-icon" aria-hidden="true">
+                                        <Icon name={item.icon} src="sprite" />
+                                    </span>
+                                    <h3 class="about__reason-title">{item.title}</h3>
+                                </div>
+                                <p class="about__reason-text">{item.description}</p>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
         </div>
     </section>

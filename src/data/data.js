@@ -310,32 +310,45 @@ export const about = {
     // Small badge above the heading (uses the <Badge> component)
     badge: "About us",
 
-    // Heading is split so the highlighted word can use .marked-text
-    title: `Why <span class="marked-text">Uplift Contractor</span> Exists?`,
-
-    // Author block (image is imported separately in index.astro, not here)
-    // Text byline only: no photo of Jafar anywhere (plan core).
+    // v3.1 (Jafar, 2026-11-28): About merges "Why choose us". Plain heading, the
+    // statement with a text byline (no photo of Jafar anywhere, plan core), then the
+    // promise and the four reasons that prove it.
+    title: "Why Uplift Contractor exists",
+    statement:
+        "Most contractors know they need a proper marketing system, but don't have the time to learn it. So we build it for you, in the right order, and keep it running.",
     author: {
         name: "Jafar Khan",
         role: "Founder",
         initials: "JK",
     },
-
-    // Homepage about section (approved design, 2026-11-17). `description`
-    // below keeps the full original text for the old draft page.
-    lead: "Uplift Contractor was built to fix exactly this, for contractors who don't want to learn tech, just want to focus on the business.",
-    body: "We help contractors grow and expand in the most easiest & affordable way possible by setting up the foundational marketing system. A high-converting, functional website, GBP setup and ongoing management, an easy-to-use business management app with AI-powered features, including a 5-Star Review Funnel, Missed Call Text Back, automated follow-ups, one-click marketing campaigns, and one simple place to track and organize leads, customers, quotes, jobs, scheduling, payments, and more.",
-    closing:
-        "The whole thing runs quietly in the background. No extra effort, no extra staff needed. And behind it all, we handle the tech, keep everything running, and help whenever you need us.",
-    // Icon row: `icon` names a symbol in public/sprite.svg; `label` is read by screen readers.
-    systemLabel: "What the system includes",
-    system: [
-        { icon: "ph-globe", label: "High-converting website" },
-        { icon: "ph-star", label: "5-Star Review Funnel" },
-        { icon: "ph-chat-circle-text", label: "Missed Call Text Back" },
-        { icon: "ph-megaphone", label: "One-click marketing campaigns" },
-        { icon: "ph-map-pin", label: "Google Business Profile management" },
-        { icon: "ph-device-mobile", label: "Business management app" },
+    promise:
+        "We help contractors grow and expand in the easiest and most affordable way possible.",
+    // `icon` names a symbol in public/sprite.svg (Phosphor fill).
+    reasons: [
+        {
+            icon: "ph-thumbs-up",
+            title: "Simple to use",
+            description:
+                "It runs quietly in the background. No extra effort, no extra staff needed. We handle the tech and help whenever you need us.",
+        },
+        {
+            icon: "ph-wallet",
+            title: "Affordable",
+            description:
+                "Our prices are designed to keep you for 10 years, not 10 weeks. We're in it for the long haul.",
+        },
+        {
+            icon: "ph-file-x",
+            title: "No contracts",
+            description:
+                "If it's affordable & awesome, why would we need a contract... if you're happy, you'll stay. You are not locked-in here.",
+        },
+        {
+            icon: "ph-shield-check",
+            title: "No bullsh*t",
+            description:
+                "We don't believe in the fluff, we just tell you exactly what we're going to do and we do it. Period.",
+        },
     ],
 
     // Main paragraph. Keep as a single template string.

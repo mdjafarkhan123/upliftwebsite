@@ -2,7 +2,7 @@
 
 **Campaign:** website-redesign · **Reads:** the core in `docs/plans/website-redesign/plan.md`, then `how-the-site-looks.md` § Motion
 **Stage:** Build — claimed 2026-11-28 (session 3: Pricing); design approved (v3 + v3.1)
-**Code:** on `main` (local commits, unpushed): hero, Reviews, Hard truth, Pricing done; About not started
+**Code:** on `main` (local commits, unpushed): hero, Reviews, Hard truth, Pricing, About done
 **Done when:** every piece of the approved design is built and checked at 390 and 1440 px, by keyboard, with scripts off and reduced motion
 
 ## Facts and decisions (2026-11-27/28)
@@ -26,21 +26,20 @@ icons, raised Growth, "Book a call" on all, the assurance strip; phones: sliders
 
 ## Next
 
-Built 2026-11-28: **hero** (`Rating.astro`), **Reviews** (`_reviews.scss`, `swipe.js`) and **Hard truth**
-(`#hard-truth` replaces `#problem`: `hardTruth` in `data.js`, `_hard-truth.scss`, early-loaded `hard-truth.js` folds
-the steps and lights the desktop rail; `motion.js` fills `[data-text-fill] > p` by colour from the new
-`--color-text-unread` token and paints the highlight as the fill reaches it). The desktop column stays 500 px + letter
-when open (the open frame's 400/764 would re-wrap the letter already read). Left unused, not deleted:
-`_problem.scss` and the `problem` export. **Pricing** built 2026-11-28 (merged from `wip/part-12-pricing`): `_pricing.scss` (frames `Romwo`/`Thiv5`;
-Growth `order:-1` on phones, 3-col row from 992 with Growth 24 px past the row), early-loaded `pricing.js` (shows the
-switch, `.is-yearly` + `aria-pressed`), `swipe-track` mixin shared with Reviews, `swipe.js` dots in visual order, and
-`interaction.js` now observes every `[data-swipe]` (dots never moved if Reviews was skipped by a menu jump).
-**Ask Jafar:** the Yearly note just says "paid yearly". **Next: About** (v3.1).
+All built 2026-11-28. **Hero** (`Rating.astro`); **Reviews** (`_reviews.scss`, `swipe.js`); **Hard truth**
+(`#hard-truth` replaces `#problem`; early `hard-truth.js` folds the steps; `motion.js` fills `[data-text-fill] > p`
+via `--color-text-unread`; desktop column stays 500 px open, so the letter never re-wraps); **Pricing** (early
+`pricing.js` shows the switch; `swipe-track` mixin; `swipe.js` dots in visual order; `interaction.js` observes every
+`[data-swipe]`; Yearly note stays "paid yearly", Jafar left it to me); **About** (`about.reasons`, `#why-us` removed).
+Unused, not deleted: `_problem.scss`, `_reason.scss`, the `problem` and `reason` exports, branch `wip/part-12-pricing`.
+Next: Jafar reviews part 12 locally; then the done-check closes it.
 
 ## Proof
 
 - 2026-11-28, Playwright on `astro preview`, build passes, no console errors. Hero and Reviews match v3 at
   390/768/1440, keyboard and scripts-off fine. Hard truth matches at 390–1440; button, focus, rail, scripts off
   and reduced motion checked.
+- About: 390/768/1024/1440 match `fn0w7`/`I7Wpm`, scripts off fine. Motion run blocked: `/tmp` (tmpfs) keeps
+  filling to 100% from outside this session, crashing headless Chrome.
 - Pricing: 390–1440 match `Thiv5`/`Romwo`; dots follow; switch by click and keyboard; scripts off shows monthly
   prices with yearly notes; motion and reduced motion fine.
