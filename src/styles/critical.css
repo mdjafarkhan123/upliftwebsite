@@ -597,7 +597,8 @@ p strong {
     transform: none;
 }
 
-/* Hero */
+/* Hero (v3, Jafar approved 2026-11-27): badge, headline, description, Book a call and the
+   Fiverr rating. */
 .hero {
     padding-bottom: var(--space-sm);
 }
@@ -605,8 +606,8 @@ p strong {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-lg);
-    padding: 40px 16px 16px;
+    gap: var(--space-md);
+    padding: 40px 16px 48px;
     text-align: center;
 }
 .hero h1 {
@@ -624,10 +625,6 @@ p strong {
     border-radius: var(--round-full);
     background: var(--color-green-900);
     vertical-align: 0.12em;
-}
-.hero__panel .badge {
-    text-transform: uppercase;
-    letter-spacing: 0.2px;
 }
 .hero__pill-globe {
     display: grid;
@@ -667,7 +664,8 @@ p strong {
 .hero__actions {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xsm);
+    align-items: center;
+    gap: var(--space-sm);
     width: 100%;
 }
 .hero__actions .btn {
@@ -678,249 +676,70 @@ p strong {
     width: 40px;
     height: 40px;
 }
-.hero__visual {
-    display: grid;
-    gap: var(--space-xsm);
-    width: 100%;
-    margin-top: var(--space-md);
-    text-align: left;
-}
-.hero__photo {
-    position: relative;
-    display: flex;
-    min-height: 500px;
-    align-items: flex-end;
-    justify-content: flex-end;
-    overflow: hidden;
-    padding: var(--space-xsm);
-    border-radius: var(--round-xl);
-    background: var(--color-dark);
-}
-.hero__photo-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 22% 30%;
-}
-.hero__photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    /* Darker at the foot, so the white "You" text on the photo stays readable. */
-    background: linear-gradient(180deg, transparent 40%, rgb(12 26 19 / 72%));
-}
-/* "You" on the photo and "Us" in the dark card (Jafar chose "You vs. us", 2026-11-17). */
-.hero__tag {
-    width: fit-content;
-    padding: 4px 12px;
-    border-radius: var(--round-full);
-    background: var(--color-white);
-    color: var(--color-secondary);
-    font-size: var(--fs-2xsm);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-}
-.hero__tag--bright {
-    background: var(--color-brand-bright);
-}
-.hero__you {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xsm);
-    max-width: 340px;
-    color: var(--color-white);
-}
-.hero__you-title {
-    color: var(--color-white);
-    font-family: var(--font-heading);
-    font-size: var(--fs-fluid-md);
-    font-weight: 600;
-    letter-spacing: var(--tracking-heading);
-    line-height: 1.1;
-}
-.hero__you-text {
-    font-size: var(--fs-base);
-}
-/* The tag, with the worries' progress bars and pause button on its right. Both are
-   hidden until motion.js starts the worries; with reduced motion or scripts off the
-   full sentence shows still. */
-.hero__you-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-xsm);
-}
-.hero__story {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xsm);
-}
-.hero__story[hidden] {
-    display: none;
-}
-.hero__story-bars {
-    display: flex;
-    gap: var(--space-3xsm);
-}
-.hero__story-bar {
-    position: relative;
-    width: 24px;
-    height: 3px;
-    overflow: hidden;
-    border-radius: var(--round-full);
-    background: rgb(255 255 255 / 30%);
-}
-/* motion.js fills the bar over its worry's time by setting --fill from 0 to 1. */
-.hero__story-bar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--color-white);
-    transform: scaleX(var(--fill, 0));
-    transform-origin: left;
-}
-.hero__story-toggle {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    padding: 0;
+/* On phones "See what's included" is a text link under the rating, so Book a call is
+   the one button (Jafar approved, 2026-11-27). */
+.hero__actions .hero__included {
+    width: auto;
+    min-height: 0;
+    padding: 2px 0;
     border: 0;
-    border-radius: var(--round-full);
-    background: rgb(255 255 255 / 18%);
-    color: var(--color-white);
-    cursor: pointer;
-    transition: background var(--transition);
+    background: none;
+    color: var(--color-primary);
 }
-.hero__story-toggle:hover {
-    background: rgb(255 255 255 / 30%);
+.hero__actions .hero__included .btn__icon {
+    width: 16px;
+    height: 16px;
+    background: none;
+    color: inherit;
+    transform: rotate(45deg);
 }
-.hero__story-toggle:focus-visible {
-    outline: 2px solid var(--color-brand-bright);
-    outline-offset: 2px;
+/* Fiverr rating (components/Rating.astro): in the hero, and on dark in Reviews. */
+.rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-dark);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
 }
-.hero__story-toggle .icon {
+.rating__logo {
+    width: 54px;
+    height: 16px;
+    color: var(--color-secondary);
+}
+.rating__stars {
+    display: flex;
+    gap: 2px;
+    color: var(--color-primary);
+}
+.rating__stars .icon {
+    width: 16px;
+    height: 16px;
+}
+.rating__score {
+    color: var(--color-secondary);
+    font-weight: 700;
+}
+.rating__arrow {
     width: 14px;
     height: 14px;
+    color: var(--color-primary);
+    transition: transform var(--transition);
 }
-.hero__story-play,
-.hero__story-toggle[data-paused] .hero__story-pause {
-    display: none;
+.rating:hover .rating__count {
+    text-decoration: underline;
 }
-.hero__story-toggle[data-paused] .hero__story-play {
-    display: block;
-}
-/* The worries' copy of the "You" sentence stays hidden at first paint; motion.js shows it
-   later, styled in pages/home/_hero.scss (deferred, as it is never needed above the fold
-   before motion loads). */
-.hero__rotator {
-    display: none;
-}
-.hero__us {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    padding: var(--space-md);
-    border-radius: var(--round-xl);
-    background: var(--color-dark);
-    color: var(--color-text-white);
-}
-.hero__us-head {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xsm);
-}
-.hero__us-title {
-    color: var(--color-white);
-    font-family: var(--font-body);
-    font-size: var(--fs-md);
-    font-weight: 600;
-    letter-spacing: 0;
-}
-.hero__checklist {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.hero__check {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-xsm);
-    padding-block: 10px;
-    border-bottom: 1px solid var(--color-on-dark-line);
-}
-.hero__check:last-child {
-    border-bottom: 0;
-}
-.hero__check .icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    margin-top: 1px;
-    color: var(--color-brand-bright);
-}
-.hero__check-text {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    font-size: var(--fs-xsm);
-    line-height: 1.4;
-}
-.hero__check-name {
-    color: var(--color-white);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-}
-/* A worry's answer in the "Us" card: the green highlight sweeps in behind it while
-   that worry shows (motion.js adds .is-lit). The margin cancels the padding, so the text
-   never moves, and the box stays clear of the words around it. */
-.hero__answer {
-    margin-inline: -0.1em;
-    padding: 0 0.1em 0.04em;
-    border-radius: var(--round-xs);
-    background: linear-gradient(
-            var(--color-brand-bright),
-            var(--color-brand-bright)
-        )
-        no-repeat 0 0 / 0% 100%;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-    transition:
-        background-size 0.6s ease,
-        color 0.6s ease;
-}
-.hero__answer.is-lit {
-    background-size: 100% 100%;
-    color: var(--color-secondary);
-}
-.hero__check-name.hero__answer {
-    width: fit-content;
-}
-.hero__us-close {
-    margin-top: auto;
-    padding-top: var(--space-sm);
-    border-top: 1px solid var(--color-on-dark-line);
-    font-size: var(--fs-sm);
-}
-.hero__us-close strong {
-    color: var(--color-white);
-    font-weight: 600;
+.rating:hover .rating__arrow {
+    transform: translate(2px, -2px);
 }
 
 /* 480px */
 @media (min-width: 480px) {
-    .hero__panel .badge {
-        letter-spacing: 0.5px;
-    }
+    /* The two buttons side by side, the rating on its own row below them. */
     .hero__actions {
-        flex-direction: row;
+        flex-flow: row wrap;
         justify-content: center;
-        width: auto;
+        gap: 28px var(--space-xsm);
     }
     .hero__actions .btn {
         width: auto;
@@ -929,6 +748,31 @@ p strong {
     .hero__actions .btn__icon {
         width: 30px;
         height: 30px;
+    }
+    .hero__actions .hero__included {
+        min-height: 42px;
+        padding: 6px 6px 6px 20px;
+        border: 1px solid var(--color-border);
+        background: var(--color-white);
+        color: var(--color-secondary);
+    }
+    .hero__actions .hero__included .btn__icon {
+        width: 30px;
+        height: 30px;
+        background: var(--color-green-900);
+        color: var(--color-brand-bright);
+        transform: none;
+    }
+    .hero__actions .hero__included:hover {
+        border-color: var(--color-secondary);
+    }
+    .hero__actions .hero__included:hover .btn__icon {
+        transform: rotate(45deg);
+    }
+    .hero__rating {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: center;
     }
 }
 
@@ -940,7 +784,7 @@ p strong {
     }
     .hero__panel {
         gap: 28px;
-        padding: 80px 16px 16px;
+        padding: 80px 16px 72px;
     }
     .hero__description {
         font-size: var(--fs-md);
@@ -964,23 +808,6 @@ p strong {
     .hero__pill-growth {
         width: 32px;
         height: 32px;
-    }
-    .hero__photo {
-        min-height: 540px;
-        padding: 28px;
-    }
-    .hero__photo-img {
-        object-position: center 30%;
-    }
-    /* Wider on the big photo, so the worries read like an ad. */
-    .hero__you {
-        max-width: 420px;
-    }
-    .hero__you-text {
-        font-size: var(--fs-md);
-    }
-    .hero__us {
-        padding: var(--space-xl);
     }
 }
 
@@ -1051,31 +878,14 @@ p strong {
     .brand__bottom {
         font-size: 10px;
     }
-    .hero__visual {
-        margin-top: var(--space-3xl);
-    }
 }
 
-/* 1200px: desktop hero visual */
+/* 1200px: roomier header links */
 @media (min-width: 1200px) {
     .header__link,
     .header__login {
         padding-inline: 16px;
     }
-    .hero__visual {
-        grid-template-columns: 920fr 472fr;
-        gap: var(--space-sm);
-    }
-    .hero__us {
-        padding-block: var(--space-lg);
-    }
-}
-
-/* Motion (motion.js): only the hero's "You" text and "Us" checklist wait for their entrance. The
-   hero text and photo never wait, so the page's largest paint needs no script (Jafar, 2026-11-17). */
-.motion:not(.motion-ready) .hero__you,
-.motion:not(.motion-ready) .hero__check {
-    opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

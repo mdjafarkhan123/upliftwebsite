@@ -31,11 +31,11 @@ const servicesReady = servicesContent
       })
     : Promise.resolve();
 
-// critical.css holds the hero text back while <html> has the "motion" class
-// (set in Layout.astro); motion.js releases it, and so does any failure here.
+// CSS may hold an element back while <html> has the "motion" class (set in
+// Layout.astro); this releases it once motion has started, and on any failure.
 const reveal = () => document.documentElement.classList.add("motion-ready");
 // Motion waits until the page has loaded and painted, so its 50 KB never delays the
-// first screen; the hero text does not need it (critical.css).
+// first screen; the hero does not need it.
 const afterLoad = () =>
     new Promise((resolve) => {
         const idle = () =>
@@ -57,7 +57,10 @@ if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
 
 // Section-based modules: loaded as their section approaches. Nothing here may
 // change a section's height (see the early loads above).
-const modules = {};
+const modules = {
+    // Phone sliders: moves the dots as the cards swipe (the swipe itself is CSS).
+    "[data-swipe]": () => import("./modules/swipe.js"),
+};
 
 function loadSection(element, loader) {
     loader()

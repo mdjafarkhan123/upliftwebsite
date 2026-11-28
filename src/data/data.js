@@ -15,7 +15,6 @@ import GoogleLogo from "../assets/images/technology-used/google.png";
 import AwsLogo from "../assets/images/technology-used/aws.png";
 import CloudflareLogo from "../assets/images/technology-used/cloudflare.png";
 import FacebookLogo from "../assets/images/technology-used/facebook.png";
-import HeroPhoto from "../assets/images/home/hero-contractor.png";
 import AppDownloadQr from "../assets/images/app/download-qr.png";
 import ProcessPhoto from "../assets/images/home/process-contractor.png";
 
@@ -75,7 +74,8 @@ export const publicSite = {
 
 /* ============================ About section ============================ */
 export const hero = {
-    badge: "Affordable · Simple · No contracts",
+    // v3 hero (Jafar approved, 2026-11-27): the price and the two promises in the badge.
+    badge: "$100 a month · No contract · Done for you",
     title: {
         start: "Website design &",
         middle: "marketing systems for",
@@ -85,68 +85,73 @@ export const hero = {
         "No need to rely on word of mouth or door-to-door. We will provide a <strong>simple yet extremely effective foundational marketing system</strong> to help you <strong>win more work</strong>. But you need to commit to using it!",
     cta: `Book a call`,
     secondaryCta: { label: "See what's included", href: "#pricing" },
-    assurances: ["No contract", "Live in 7–10 days", "We handle the tech"],
-    photo: {
-        image: HeroPhoto,
-        alt: "A roofing contractor checking a phone outside a house",
-    },
-    // "You vs. us" (Jafar chose it, 2026-11-17): on the photo, the contractor's wish;
-    // in the dark card, Uplift's system as the answer. Lines chosen by Jafar, 2026-11-17
-    // (docs/redesign/copy-new-draft.md § Hero — You vs. us).
-    you: {
-        tag: "You",
-        title: "You're good at what you do.",
-        // The full sentence: shown still with reduced motion or scripts off, and always
-        // read by screen readers and search engines.
-        text: "You deserve a marketing system that helps you get more jobs from Google",
-        // With motion, `lead` stays and each worry takes its turn after it, like an ad
-        // (motion.js initHero). `answer` lights the matching words in the "Us" card.
-        lead: "You deserve a marketing system that helps you get more jobs from Google,",
-        worries: [
-            { text: "without paying thousands upfront.", answer: "price" },
-            { text: "without wasting on paid advertising.", answer: "setup" },
-        ],
-        pauseLabel: "Pause the changing text",
-        playLabel: "Play the changing text",
-    },
-    us: {
-        tag: "Us",
-        // Keep the price in step with pricing.plan.price. Each `data-answer` span
-        // lights up while its worry shows in the "You" text.
-        title: `One system, <span class="hero__answer" data-answer="setup">done for you</span>, for <span class="hero__answer" data-answer="price">$100 a month</span>.`,
-        items: [
-            {
-                name: "Get found on Google",
-                benefit: "Your Google profile set up right and kept up to date",
-            },
-            {
-                name: "More 5-star reviews",
-                benefit: "Automatic review requests, filtered for 5 stars",
-            },
-            {
-                name: "Automated website",
-                benefit:
-                    "Built to rank, and it turns leads into text conversations on your phone",
-            },
-            {
-                name: "No lead goes cold",
-                benefit:
-                    "Missed calls get a text back, and slow replies get a follow-up",
-                answer: "leads",
-            },
-            {
-                name: "Repeat jobs and referrals",
-                benefit:
-                    "One click sends your past customers an offer, so they hire you again and tell their friends",
-            },
-            {
-                name: "Your whole business in one app",
-                benefit: "Leads, quotes, jobs, invoices and payments",
-            },
-        ],
-        closing:
-            "We set it all up and <strong>run it every month.</strong> Setup is a one-time fee.",
-    },
+};
+
+/**
+ * Jafar's rating on Fiverr (checked 2026-11-27): 5.0 from 82 reviews. One review is
+ * 3.7 stars, so never call them "82 five-star reviews". The Fiverr logo, not the word,
+ * names the source wherever the rating shows (Jafar, 2026-11-27).
+ */
+export const rating = {
+    source: "Fiverr",
+    url: "https://www.fiverr.com/coder_jafar",
+    score: "5.0",
+    outOf: "out of 5,",
+    count: "82 reviews",
+    newTab: "(opens in a new tab)",
+};
+
+/**
+ * Reviews (v3, Jafar 2026-11-27): six of his Fiverr reviews, copied word for word, in the
+ * order the phone slider shows them. `repeat` marks a returning client. Facts checked
+ * 2026-11-27: 200+ projects in total, 120+ of them on Fiverr.
+ */
+export const reviews = {
+    title: "Reviews",
+    lead: "Every Uplift website is built by our founder, who has built websites for businesses on Fiverr since 2021. These are real reviews from those clients, copied word for word.",
+    facts: [
+        { value: "200+", label: "projects in total" },
+        { value: "120+", label: "projects on", source: true },
+    ],
+    more: "Read all 82 reviews",
+    listLabel: "Client reviews from Fiverr",
+    starsLabel: "5 out of 5 stars",
+    swipeHint: "Swipe for more",
+    items: [
+        {
+            name: "alicelyapkova",
+            country: "United States",
+            quote: "coder_jafar has already completed 3 projects for me and every time he delivered before the expected date. He's easy to communicate with, quick to respond and very detail oriented.",
+            repeat: "3 projects",
+        },
+        {
+            name: "benita_bell",
+            country: "United States",
+            quote: "Md Jafar did an amazing job helping with my companies website. He was very efficient and friendly, and listened to every little detail I kept wanting to change.",
+        },
+        {
+            name: "vikrantdwivedi",
+            country: "Canada",
+            quote: "He is very quick in his response and as well as with suggestion in case you need it… he delivered the site before the timeline.",
+        },
+        {
+            name: "ezechiel89",
+            country: "United States",
+            quote: "2nd project and still amazed by the detail of his work… always open even after delivery to help with the system maintenance or other stuff",
+            repeat: "2nd project",
+        },
+        {
+            name: "sookyoahn",
+            country: "United States",
+            quote: "Great guy to work with. My website came out perfect and the job was completed ahead of schedule.",
+        },
+        {
+            name: "shawnalumm",
+            country: "Spain",
+            quote: "Great work again! This is my sixth time working with Jafar!",
+            repeat: "6th project",
+        },
+    ],
 };
 
 export const brandLogo = {

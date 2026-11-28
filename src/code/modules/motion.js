@@ -8,18 +8,14 @@
  * - The problem statement fills word by word from faded to full colour as you scroll.
  * - Cards and supporting text rise in as they reach the viewport.
  * - Buttons follow the cursor slightly (fine pointers only).
- * - Hero: the "You" text and the "Us" checklist come in once. Then, like an ad, the "You"
- *   text's worries take turns, each painted in by a stroke of the green highlight, and
- *   light their answers in the "Us" card; its button, a mouse over the text, or scrolling
- *   away stops them.
+ * - Hero (v3): no motion of its own; it paints at once, without waiting for this module.
  * - Services: each newly chosen service settles in (no pinning; Jafar, 2026-11-17).
  * - How it works: a line draws through the steps as you scroll.
  * - Marquees: the service strip and the trade rows scroll sideways forever.
  *
  * Loaded only when reduced motion is off (interaction.js). Every part checks for its
  * elements, so the module is safe on pages without them. Content is only faded with
- * opacity, never hidden, so assistive technology always reads all of it. (The hero
- * worries are a visual copy of a sentence screen readers keep in full.)
+ * opacity, never hidden, so assistive technology always reads all of it.
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -151,7 +147,7 @@ function initTextFill() {
 
 function initHeadings() {
     const headings = document.querySelectorAll(
-        `main h2[id$='-heading']:not(.technology__label):not(${FILL_TEXT})`,
+        `main h2[id$='-heading']:not(.technology__label):not(.reviews__heading):not(${FILL_TEXT})`,
     );
     headings.forEach((heading) => {
         gsap.set(heading, { opacity: 0 });
@@ -169,6 +165,10 @@ function initHeadings() {
 const RISE = [
     ".technology__label",
     ".technology__logos li",
+    ".rating--large",
+    ".reviews__lead",
+    ".reviews__proof",
+    ".reviews__card",
     "main .badge:not(.hero .badge)",
     ".problem__card",
     ".projects__description",
@@ -242,165 +242,6 @@ function initMagnetic(mm) {
         });
         return () => cleanups.forEach((cleanup) => cleanup());
     });
-}
-
-/* Hero --------------------------------------------------------------------- */
-
-function initHero() {
-    const hero = document.querySelector(".hero");
-    if (!hero) return;
-    // The hero text has no entrance: it paints at once, without waiting for this
-    // module (Jafar, 2026-11-17). Only the "You" text and the "Us" checklist come in,
-    // once; the check icons move with their rows, never on their own (no icon motion).
-    const you = hero.querySelector(".hero__you");
-    const checks = gsap.utils.toArray(".hero__check", hero);
-    // The worries take over the "You" text while it is still held back, so the
-    // switch from the full sentence is never seen.
-    if (you) initWorries(hero, you);
-
-    const intro = gsap.timeline({ defaults: { ease: EASE } });
-    if (you) intro.from(you, { opacity: 0, y: 16, duration: 0.7 }, 0);
-    if (checks.length) intro.from(checks, { opacity: 0, x: -12, duration: 0.5, stagger: 0.1 }, 0.15);
-    // Both were held back by critical.css until this timeline existed.
-    document.documentElement.classList.add("motion-ready");
-}
-
-/**
- * The hero's worries, like an ad (Jafar, 2026-11-17). After the lead, "without paying
- * thousands", "without learning tech" and "without losing leads…" take turns. Each one is
- * painted in by a stroke of the green highlight, word by word as one continuous drag, and
- * then its answer in the "Us" card gets the same highlight; the next turn wipes it off the
- * same way. A bar times each worry. The pause button or a mouse over the text stops the
- * turns, and they only run while the text is on screen. Screen readers keep the full
- * sentence, which is only hidden visually.
- */
-function initWorries(hero, you) {
-    const worries = gsap.utils.toArray(".hero__worry", you);
-    const bars = gsap.utils.toArray(".hero__story-bar", you);
-    const story = you.querySelector(".hero__story");
-    const toggle = you.querySelector(".hero__story-toggle");
-    const full = you.querySelector(".hero__you-full");
-    const text = you.querySelector(".hero__you-text");
-    if (worries.length < 2 || bars.length !== worries.length || !story || !toggle || !full || !text) return;
-
-    full.classList.add("visually-hidden");
-    you.classList.add("hero__you--rotating");
-    story.hidden = false;
-
-    // Each word carries a piece of the stroke (styled in pages/home/_hero.scss).
-    const pieces = worries.map((worry) => {
-        worry.innerHTML = worry.textContent
-            .trim()
-            .split(" ")
-            .map((word) => `<span class="hero__paint"><span class="hero__ink">${word}</span></span>`)
-            .join(" ");
-        return [...worry.querySelectorAll(".hero__paint")];
-    });
-
-    // Keep the tallest worry's height, so the text never jumps when a shorter one shows.
-    const reserve = () => {
-        text.style.minHeight = "";
-        let tallest = 0;
-        worries.forEach((worry, i) => {
-            worries.forEach((other, j) => (other.hidden = i !== j));
-            tallest = Math.max(tallest, text.offsetHeight);
-        });
-        worries.forEach((worry, i) => (worry.hidden = i !== current));
-        text.style.minHeight = `${tallest}px`;
-    };
-
-    // One continuous drag across the words: each word gets time for its length, and the
-    // whole stroke is eased, so it speeds up and settles like a hand.
-    const stroke = (index, prop, duration, ease) => {
-        const path = gsap.timeline({ paused: true });
-        pieces[index].forEach((piece) =>
-            path.to(piece, { [prop]: 1, duration: piece.textContent.length + 1, ease: "none" }),
-        );
-        return gsap.to(path, { progress: 1, duration, ease });
-    };
-
-    // Longer worries stay up longer: from about 3.2 s to 4 s for the longest,
-    // including the stroke (Jafar asked for a quicker pace, 2026-11-17).
-    const hold = (worry) => 2.4 + worry.textContent.trim().length * 0.035;
-    let current = 0;
-    let timer = null;
-    let onScreen = false;
-    let hovered = false;
-    let paused = false;
-    const running = () => onScreen && !hovered && !paused && !document.hidden;
-    const sync = () => timer && (running() ? timer.resume() : timer.pause());
-
-    const light = (index) => {
-        hero.querySelectorAll(".hero__answer.is-lit").forEach((answer) => answer.classList.remove("is-lit"));
-        const key = worries[index].dataset.answer;
-        hero.querySelectorAll(`.hero__answer[data-answer="${key}"]`).forEach((answer) =>
-            answer.classList.add("is-lit"),
-        );
-    };
-
-    // Paints a worry in; its answer lights as the stroke lands.
-    const paintIn = (index, delay = 0) => {
-        gsap.set(pieces[index], { "--p": 0, "--q": 0 });
-        worries[index].hidden = false;
-        return gsap
-            .timeline({ delay })
-            .add(stroke(index, "--p", 0.6, "power2.inOut"))
-            .from(worries[index].querySelectorAll(".hero__ink"), { filter: "blur(4px)", duration: 0.35, stagger: 0.05 }, 0.05)
-            .call(light, [index], 0.45);
-    };
-
-    // The bar's fill is the worry's clock: when it is full, the next worry comes in.
-    const show = (index) => {
-        bars.forEach((bar, i) => gsap.set(bar, { "--fill": i < index ? 1 : 0 }));
-        timer = gsap.fromTo(
-            bars[index],
-            { "--fill": 0 },
-            {
-                "--fill": 1,
-                duration: hold(worries[index]),
-                ease: "none",
-                paused: !running(),
-                onComplete: () => turn((index + 1) % worries.length),
-            },
-        );
-    };
-
-    // The current worry is wiped off, then the next one is painted in.
-    const turn = (index) => {
-        const leaving = current;
-        current = index;
-        show(index);
-        stroke(leaving, "--q", 0.35, "power2.in").eventCallback("onComplete", () => {
-            worries[leaving].hidden = true;
-            paintIn(index, 0.05);
-        });
-    };
-
-    reserve();
-    window.addEventListener("resize", reserve);
-    // The first worry is painted in as the "You" text comes in.
-    paintIn(0, 0.3);
-    show(0);
-
-    toggle.addEventListener("click", () => {
-        paused = !paused;
-        toggle.toggleAttribute("data-paused", paused);
-        toggle.setAttribute("aria-label", paused ? toggle.dataset.playLabel : toggle.dataset.pauseLabel);
-        sync();
-    });
-    const hover = (state) => (event) => {
-        if (event.pointerType !== "mouse") return;
-        hovered = state;
-        sync();
-    };
-    you.addEventListener("pointerenter", hover(true));
-    you.addEventListener("pointerleave", hover(false));
-    document.addEventListener("visibilitychange", sync);
-    const watch = (self) => {
-        onScreen = self.isActive;
-        sync();
-    };
-    ScrollTrigger.create({ trigger: you, start: "top bottom", end: "bottom top", onToggle: watch, onRefresh: watch });
 }
 
 /* Services: a chosen service settles in ----------------------------------- */
@@ -509,7 +350,6 @@ export async function init() {
     await document.fonts?.ready;
     const mm = gsap.matchMedia();
     initSmoothScroll(mm);
-    initHero();
     initServices();
     initProcess();
     initMarquees();

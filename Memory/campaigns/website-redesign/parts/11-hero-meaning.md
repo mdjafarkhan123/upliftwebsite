@@ -1,7 +1,7 @@
 # 11 — Hero blocks that mean something
 
 **Campaign:** website-redesign · **Reads:** the core in `docs/plans/website-redesign/plan.md`, then `how-the-site-looks.md` § Motion
-**Stage:** Verifying
+**Stage:** Closed 2026-11-28 — replaced by the v3 hero (part 12), which has no You vs. us card or worries loop
 **Code:** `main`: f24a02d, then the new copy and worries loop (2026-11-17), all committed, unpushed
 **Done when:** Jafar has picked a hero option, it is built into the live hero (data.js, critical.css, motion.js), and checked at mobile and desktop widths and by keyboard
 
@@ -19,12 +19,11 @@
   highlight stroke: inline sentence, words painted in by the flat green highlight (`initWorries`, `.hero__paint`
   / `.hero__ink` in deferred `pages/home/_hero.scss`, only `.hero__rotator` hidden in `critical.css`); draft
   page deleted. Quicker pace on Jafar's ask: hold 2.4 s + 0.035 s/char, stroke 0.6 s, wipe 0.35 s
-- [ ] Jafar reviews the stroke on the dev site, then commit and push
+- [x] Not needed: the v3 hero (approved 2026-11-27, built 2026-11-28 in part 12) removed the card and loop
 
 ## Next
 
-Ask Jafar how the highlight stroke looks on the dev site; commit when he is happy. Open: social media and the past-customer review campaign (neither is
-on the site)? `design.pen` still shows the old hero. Settled: "$100 a month" shows in the hero (Jafar, 2026-11-17).
+Nothing: closed. The code was removed in part 12's hero build.
 
 ## Proof
 

@@ -4,8 +4,9 @@ import Layout from "../layout/Layout.astro";
 import Icon from "../components/Svg.astro";
 import Button from "../components/Button.astro";
 import Badge from "../components/Badge.astro";
+import Rating from "../components/Rating.astro";
 import homeStyle from "../styles/pages/home/home.scss?url";
-import { publicSite, hero, brandLogo } from "../data/data.js";
+import { publicSite, hero, brandLogo, rating, reviews } from "../data/data.js";
 import { process as processData, pricing } from "../data/data.js";
 import { projects } from "../data/data.js";
 import { problem, services } from "../data/data.js";
@@ -60,113 +61,17 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                 ))}
             </h1>
             <p class="hero__description" set:html={hero.description} />
+            <!-- Phones: Book a call, the rating, then the text link; wider screens: the
+                 two buttons side by side with the rating below (critical.css). -->
             <div class="hero__actions">
                 <Button title={hero.cta} link={bookingLink} data-hero-book="" />
+                <Rating class="hero__rating" />
                 <Button
                     title={hero.secondaryCta.label}
                     link={hero.secondaryCta.href}
                     type="secondary"
+                    class="hero__included"
                 />
-            </div>
-
-            <div class="hero__visual">
-                <div class="hero__photo">
-                    <Image
-                        class="hero__photo-img"
-                        src={hero.photo.image}
-                        alt={hero.photo.alt}
-                        widths={[480, 720, 920, 1400]}
-                        sizes="(min-width: 1200px) calc(66vw - 50px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 48px)"
-                        quality={70}
-                        loading="eager"
-                        fetchpriority="high"
-                        format="webp"
-                    />
-                    <div class="hero__you">
-                        <div class="hero__you-head">
-                            <p class="hero__tag">{hero.you.tag}</p>
-                            <!-- The worries' progress and pause: shown by motion.js once they rotate. -->
-                            <div class="hero__story" hidden>
-                                <span
-                                    class="hero__story-bars"
-                                    aria-hidden="true"
-                                >
-                                    {hero.you.worries.map(() => (
-                                        <span class="hero__story-bar" />
-                                    ))}
-                                </span>
-                                <button
-                                    type="button"
-                                    class="hero__story-toggle"
-                                    aria-label={hero.you.pauseLabel}
-                                    data-pause-label={hero.you.pauseLabel}
-                                    data-play-label={hero.you.playLabel}
-                                >
-                                    <Icon
-                                        name="lu-pause"
-                                        src="abovethefold"
-                                        className="hero__story-pause"
-                                        aria-hidden="true"
-                                    />
-                                    <Icon
-                                        name="lu-play"
-                                        src="abovethefold"
-                                        className="hero__story-play"
-                                        aria-hidden="true"
-                                    />
-                                </button>
-                            </div>
-                        </div>
-                        <p class="hero__you-title">{hero.you.title}</p>
-                        <p class="hero__you-text">
-                            <span class="hero__you-full">{hero.you.text}</span>
-                            <!-- The same sentence as one line of text: the lead, then one worry at a time,
-                                 painted in by the green highlight (motion only). -->
-                            <span class="hero__rotator" aria-hidden="true">
-                                {hero.you.lead}{" "}
-                                {hero.you.worries.map((worry, i) => (
-                                    <span
-                                        class="hero__worry"
-                                        data-answer={worry.answer}
-                                        hidden={i > 0}
-                                    >
-                                        {worry.text}
-                                    </span>
-                                ))}
-                            </span>
-                        </p>
-                    </div>
-                </div>
-                <div class="hero__us">
-                    <div class="hero__us-head">
-                        <p class="hero__tag hero__tag--bright">{hero.us.tag}</p>
-                        <h2 class="hero__us-title" set:html={hero.us.title} />
-                    </div>
-                    <ul class="hero__checklist">
-                        {hero.us.items.map((item) => (
-                            <li class="hero__check">
-                                <Icon
-                                    name="lu-circle-check"
-                                    src="abovethefold"
-                                    aria-hidden="true"
-                                />
-                                <span class="hero__check-text">
-                                    <span
-                                        class:list={[
-                                            "hero__check-name",
-                                            item.answer && "hero__answer",
-                                        ]}
-                                        data-answer={item.answer}
-                                    >
-                                        {item.name}
-                                    </span>
-                                    {item.benefit}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                    <p class="hero__us-close" set:html={hero.us.closing} />
-                </div>
             </div>
         </div>
     </section>
@@ -192,6 +97,123 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                     </li>
                 ))}
             </ul>
+        </div>
+    </section>
+
+    <!-- SECTION: reviews (v3): Jafar's Fiverr rating and six real reviews. Phones swipe
+         the cards (native scroll-snap, swipe.js moves the dots); wider screens show them
+         as a two-column wall beside the summary. -->
+    <section id="reviews" class="reviews" aria-labelledby="reviews-heading">
+        <div class="reviews__panel panel panel--dark">
+            <div class="reviews__wrapper container">
+                <div class="reviews__summary">
+                    <h2 id="reviews-heading" class="badge badge--dark reviews__heading">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        {reviews.title}
+                    </h2>
+                    <Rating tone="dark" size="large" link={false} />
+                    <p class="reviews__lead">{reviews.lead}</p>
+                    <div class="reviews__proof">
+                        <ul class="reviews__facts">
+                            {reviews.facts.map((fact) => (
+                                <li class="reviews__fact">
+                                    <span class="reviews__fact-value">{fact.value}</span>
+                                    <span class="reviews__fact-label">
+                                        {fact.label}
+                                        {fact.source && (
+                                            <Icon
+                                                name="fiverr"
+                                                src="abovethefold"
+                                                className="reviews__fact-logo"
+                                                role="img"
+                                                aria-label={rating.source}
+                                            />
+                                        )}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                        <a
+                            class="reviews__more"
+                            href={rating.url}
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            {reviews.more}
+                            <span class="visually-hidden">{rating.newTab}</span>
+                            <Icon
+                                name="lu-arrow-up-right"
+                                src="abovethefold"
+                                aria-hidden="true"
+                            />
+                        </a>
+                    </div>
+                </div>
+                <div class="reviews__wall" data-swipe>
+                    <div
+                        class="reviews__track"
+                        role="region"
+                        aria-label={reviews.listLabel}
+                        tabindex="0"
+                        data-swipe-track
+                    >
+                        <ul class="reviews__list">
+                            {reviews.items.map((item) => (
+                                <li class="reviews__item">
+                                    <figure class="reviews__card">
+                                        <div class="reviews__card-head">
+                                            <span
+                                                class="reviews__stars"
+                                                role="img"
+                                                aria-label={reviews.starsLabel}
+                                            >
+                                                {Array.from({ length: 5 }, () => (
+                                                    <Icon name="ph-star" src="abovethefold" aria-hidden="true" />
+                                                ))}
+                                            </span>
+                                            <Icon
+                                                name="fiverr"
+                                                src="abovethefold"
+                                                className="reviews__source"
+                                                role="img"
+                                                aria-label={rating.source}
+                                            />
+                                        </div>
+                                        <blockquote class="reviews__quote">
+                                            <p>“{item.quote}”</p>
+                                        </blockquote>
+                                        <figcaption class="reviews__by">
+                                            <span class="reviews__person">
+                                                <span class="reviews__initial" aria-hidden="true">
+                                                    {item.name.charAt(0).toUpperCase()}
+                                                </span>
+                                                <span class="reviews__who">
+                                                    <span class="reviews__name">{item.name}</span>
+                                                    <span class="reviews__country">{item.country}</span>
+                                                </span>
+                                            </span>
+                                            {item.repeat && (
+                                                <span class="reviews__repeat">
+                                                    <Icon name="lu-repeat" aria-hidden="true" />
+                                                    {item.repeat}
+                                                </span>
+                                            )}
+                                        </figcaption>
+                                    </figure>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div class="reviews__controls" aria-hidden="true">
+                        <span class="reviews__dots">
+                            {reviews.items.map((_, i) => (
+                                <span class:list={["reviews__dot", { "is-active": i === 0 }]} data-swipe-dot />
+                            ))}
+                        </span>
+                        <span class="reviews__hint">{reviews.swipeHint}</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 

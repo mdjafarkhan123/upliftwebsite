@@ -1,45 +1,46 @@
 # 12 — Fiverr reviews, three price plans, and the "hard truth" story
 
 **Campaign:** website-redesign · **Reads:** the core in `docs/plans/website-redesign/plan.md`, then `how-the-site-looks.md` § Motion
-**Stage:** Design review; hero and steps plan approved; paused 2026-11-27
-**Code:** none yet
-**Done when:** Jafar approves the three pieces in `design.pen`, then they are built and checked
+**Stage:** Build — paused by Jafar 2026-11-28 (claim released); design approved (v3 + v3.1)
+**Code:** on `main` (local commit, unpushed): hero + Reviews done; Hard truth, Pricing, About not started
+**Done when:** every piece of the approved design is built and checked at 390 and 1440 px, by keyboard, with scripts off and reduced motion
 
-## What Jafar asked (2026-11-27)
+## Facts and decisions (2026-11-27/28)
 
-- **Reviews:** show a few of his real Fiverr reviews (profile `fiverr.com/coder_jafar`: 5.0, 82 reviews, 53 clients,
-  14 repeat; one review is 3.7 stars, so never "82 five-star reviews"). Site speaks as "we"; one line credits the
-  founder's website work. Hero rating: Fiverr logo, stars, "5.0 · 82 reviews", linking to
-  the profile; the logo, not the word, names the source. Six chosen reviews: alicelyapkova, benita_bell, sookyoahn, ezechiel89 (2nd
-  project), vikrantdwivedi, shawnalumm — word for word.
-- **Pricing:** three plans, placeholder copy Jafar rewrites later: Starter (website only, ~$40–50/mo), Growth
-  ($100/mo), Pro; Monthly/Yearly switch with a discount.
-- **Hard truth** (`#hard-truth`): Jafar's letter; badge and h2 in the letter file below.
+- **Reviews:** Fiverr profile `fiverr.com/coder_jafar`: 5.0, 82 reviews (one is 3.7 stars, so never "82
+  five-star reviews"). The logo, not the word, names the source. Projects: 200+, 120+ on Fiverr.
+- **Hard truth** replaces the problem section; letter word for word
+  ([hard-truth-original.md](../../../../docs/redesign/hard-truth-original.md)). Uplift does SEO, not ads: Step 2
+  "We do this on the Pro plan", Step 3 advice only; Uplift sets up the Facebook page. Scroll fill to "right
+  order." (plan § Motion); fold with Step 1 peeking, "Read the 3 steps, in order" (`aria-expanded`, open with
+  scripts off); the letter's last lines close the open steps (no band). h2 line 2 is a grey span.
+- **Pricing:** Starter, Growth ($100/mo), Pro (= Growth + SEO); Monthly/Yearly switch; copy is placeholder Jafar
+  rewrites; **no setup fee for now** (lines hidden in `design.pen`). Starter/Pro: white head panel in the card.
+- **About** merges Why choose us: approved copy in v3.1; phones get their own layout (name under the statement,
+  icon + title rows); desktop cards in a row.
 
-## Jafar's answers (2026-11-27)
+## Design frames
 
-Hard truth **replaces** the problem section. Uplift does **SEO, not ads**: Pro =
-Growth + SEO; Step 2 tagged "We do this on the Pro plan", Step 3 (ads) stays as advice only. Uplift **sets up the
-Facebook page** (Step 1 tag; Growth lists it). Projects: **200+ in total, 120+ on
-Fiverr** (stats show both). `Rating.astro` **approved** (hero badge + reviews).
-
-## Design (2026-11-27)
-
-The letter is
-word for word ([hard-truth-original.md](../../../../docs/redesign/hard-truth-original.md)); big text fills word by word
-to "right order" (`initTextFill`); highlight on "Being found… other half.". No step names before the steps (Jafar).
-Agreed: Step 1 "Foundation"; sentence case for line 1 and the GBP lead-in; "1." dropped; full stop
-after "right order". Fold: closed after "right order", Step 1 peeks, "Read the 3 steps, in order" (`aria-expanded`,
-open with scripts off). Check `get_app_state` first: Pencil acts on the open file.
+v3 `Y7Z4S`/`WdRaQ` (steps open: `rKNBo`/`qvx54`); v3.1 `fn0w7`/`I7Wpm` for About. Plans: aligned rows, plan
+icons, raised Growth, "Book a call" on all, the assurance strip; phones: sliders, Growth first.
 
 ## Next
 
-Base: **v3** `Y7Z4S`/`WdRaQ` (steps open: `z8K4Qa`, phones `VVCpQ`). hero approved: badge "$100 a month · No contract · Done for you"; Fiverr rating under Book a call; phones: "See what's included" as a text link; tech strip under the hero;
-Reviews: deep-green panel headed by the Fiverr logo + 5.0 (no stat headline), white cards with the logo, initials, repeat tags (facts: 200+, 120+); Hard truth
-with the heading in a left column (step list only once opened), no step chips, off-white step cards ending in payoff strips (Step 3 none), ending on both widths; plans with
-aligned rows, plan icons, raised Growth, "$XXX one-time setup", "Book a call" on all, the
-approved assurance strip; phones: sliders, Growth first.
+Built 2026-11-28: **hero** (`Rating.astro`; Fiverr + star in `abovethefold.svg`; worries loop removed) and
+**Reviews** (`_reviews.scss`; `swipe.js` moves the dots, the swipe is CSS scroll-snap; data order pairs cards of
+similar length). Next: **Hard truth** (replaces `#problem`; design already read — frames `W7ZFTQ`/`hvrD2`
+closed, `rKNBo`/`qvx54` open), then Pricing, About.
 
-Next: Jafar reviews the step strips and pricing. Ask: "Same setup fee on every plan?", "Should Starter
-(website only) list 'Missed call and form leads go to your phone'?", "Is 'Save 20%' real?" and "The desktop Hard
-truth ending was missing and I restored it. Did you remove it on purpose?" Build only on his yes.
+Hard truth build plan: letter paras 24 px (desktop 32) weight 500, gap 22/30; highlight lines as `.marked-text`
+blocks; `initTextFill` per paragraph (`FILL_TEXT` → the letter paras); steps rendered open, folded by a new
+early-loaded `hard-truth.js` (it changes height, so not section-loaded): Step 1 peeks (250 px phone), fade,
+"Read the 3 steps, in order" button (`aria-expanded`, focus to Step 1 on open), closing lines only when open.
+Desktop ≥1200: aside 500 px sticky (heading; rail of the 3 steps appears once open and lights the step in view).
+Card sizes: phone padding 26/22, H3 24, lead-in/P `fs-base`; desktop padding 36/40, H3 30, P `fs-md`; payoff
+strip `primary-soft`, `lu-circle-check`, label 16/700 primary.
+
+## Proof
+
+- 2026-11-28, Playwright on `astro preview` (scratchpad, not kept), build passes, no console errors. Hero:
+  390/768/1440 match v3; Tab order and focus rings fine (desktop tab order ≠ visual order). Reviews: matches v3;
+  dots follow the swipe; arrow keys scroll the track; scripts off, all six cards show and swipe.

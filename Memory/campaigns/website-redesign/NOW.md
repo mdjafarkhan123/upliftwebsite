@@ -8,10 +8,8 @@
 **Live:** Jafar pushed `main` on 2026-11-17 (commit "New website"): the redesign is live with "$XXX" prices,
 Sample app screens; step 9 checks done 2026-11-17 except the legal/404 restyle.
 
-**Current:** paused by Jafar 2026-11-27. **Next session:** part 12 — Jafar reviews the v3 step payoff strips and
-pricing, answers its three questions, then build on his yes — [12](parts/12-reviews-pricing-story.md). The approved v3
-hero drops You vs. us, so ask whether part 11's worries review still matters — [11](parts/11-hero-meaning.md).
+**Current:** paused by Jafar 2026-11-28. **Next session:** part 12 build — hero and Reviews done; next Hard truth, then Pricing, About — [12](parts/12-reviews-pricing-story.md). Part 11 closed (v3 hero replaced it).
 Waiting: part 7 Copy ([7](parts/7-copy.md)), part 9 legal/404 restyle ([9](parts/9-astro-build.md)), part 10 Speed
-(committed, unpushed; Jafar's push and PageSpeed — [10](parts/10-speed.md)).
+(Jafar's push and PageSpeed — [10](parts/10-speed.md)).
 
-**Blockers:** the setup fee (still `$XXX`; the monthly $100 is set) and real app screenshots (booking link set 2026-11-17, unpushed).
+**Blockers:** the setup fee (none for now, Jafar 2026-11-28) and real app screenshots (booking link set 2026-11-17, unpushed).

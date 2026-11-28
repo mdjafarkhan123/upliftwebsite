@@ -30,20 +30,12 @@ already works, it simply stacks. Both widths come from one page, so no section s
 
 **Motion.** The site moves like an Awwwards site, built with GSAP. (Jafar, 2026-11-17) It is polished, not a
 showpiece: each animation ends within a second and never stops anyone reading. Headings reveal line by line, except the hero's: the hero text shows at once, with no entrance, so the page paints fast (Jafar, 2026-11-17). Cards
-rise in and buttons respond to the cursor. Under the hero text, "You vs. us": the photo names what the contractor
-deserves and a dark card answers with Uplift's system, one line per service; the "You" text and the checklist come
-in once. (Jafar chose it over a looping sample feed, 2026-11-17, because every block must mean something.) Then,
-like an ad, the "You" sentence's three worries (paying thousands, learning tech, losing leads) take turns as its
-ending. The sentence stays one inline paragraph; each worry is painted in by a stroke of the site's flat green
-highlight, dragged across its words with the text appearing inside it, and wiped off the same way for the next
-(Jafar chose this over a word slide, letter blur, rough brush and an "Uplift" pointer, 2026-11-17). As the stroke
-lands, the worry's answer gets the same highlight in the card. Bars time each worry; its pause button, a mouse over the text or
-scrolling away stops it. It is the hero's one loop. (Jafar's idea, 2026-11-17; he gave leave to break earlier
-motion agreements for a better result.) Two
+rise in and buttons respond to the cursor. The v3 hero (Jafar approved, 2026-11-27) has no photo, no card and no loop:
+badge, headline, description, Book a call and the Fiverr rating; the "You vs. us" card and its worries loop are gone. Two
 signature moments: a line draws through the three How it works steps as you scroll; the
 green highlight sweeps in behind heading words. The services section has no scroll-linked or sticky effect: only
-a chosen tab's content settles in. (Jafar, 2026-11-17) The problem statement fills word by word from faded to full
-colour as you scroll, and fades back when scrolling up; colour only, never weight. (Jafar, 2026-11-17) Smooth scrolling on desktop only; phones keep normal touch
+a chosen tab's content settles in. (Jafar, 2026-11-17) The Hard truth letter fills word by word from faint to full
+colour as you scroll (fades back going up; colour only), done by the time a line is 40% from the top; its heading stays sticky on desktop, no scroll lock; the green highlight paints "Being found… other half." as the fill reaches it; the fill stops at "right order." (Jafar, 2026-11-17; letter 2026-11-28) Smooth scrolling on desktop only; phones keep normal touch
 scrolling. (Jafar, 2026-11-17) With reduced motion turned on, or with scripts off, everything shows still and in
 full.
 
