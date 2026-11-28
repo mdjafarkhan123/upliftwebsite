@@ -770,12 +770,81 @@ export const process = {
     ],
 };
 
-// One plan; prices stay "$XXX" until Jafar sends the real numbers.
+/**
+ * Pricing (v3, Jafar 2026-11-27): three plans. Growth is the $100 system; Pro is Growth plus
+ * SEO. The plan copy is a placeholder Jafar will rewrite; Pro's price and its
+ * "Placeholder:" lines wait for him. No setup fee for now (Jafar, 2026-11-28). Phones show
+ * the plans as a slider, Growth first. `perks` apply to every plan. `icon` names a symbol
+ * in public/sprite.svg.
+ */
 export const pricing = {
     badge: "Pricing",
-    title: "One price. No hidden fees.",
+    title: "Pick the plan that fits your business",
     description:
-        "No tiers to compare and no surprise add-ons. You pay one setup fee and one monthly price. You stay because it works, not because a contract says so.",
+        "No contract on any plan. Start small and move up when you're ready.",
+    billing: {
+        label: "Billing period",
+        monthly: "Monthly",
+        yearly: "Yearly",
+        save: "Save 20%",
+    },
+    per: "/month",
+    // Under the price: with Monthly chosen ({price} is the yearly price), and with Yearly.
+    note: {
+        monthly: "or {price}/month, paid yearly",
+        yearly: "paid yearly",
+    },
+    includes: "Everything in",
+    featuresLabel: "What {plan} includes",
+    listLabel: "Price plans",
+    swipeHint: "Swipe for more",
+    plans: [
+        {
+            name: "Starter",
+            icon: "lu-globe",
+            description: "A website that wins trust",
+            monthly: "$50",
+            yearly: "$40",
+            features: [
+                "Professional website, built for you",
+                "Hosting and updates",
+                "Easy to find on Google",
+                "Missed call and form leads go to your phone",
+                "Help when you need it",
+            ],
+        },
+        {
+            name: "Growth",
+            icon: "lu-trending-up",
+            tag: "Most popular",
+            description: "Website plus the marketing that brings jobs",
+            monthly: "$100",
+            yearly: "$80",
+            includes: "Starter",
+            features: [
+                "Google Business Profile, set up and kept up to date",
+                "5-star review requests",
+                "Facebook page, set up for you",
+                "Missed call text back",
+                "One-click offers to past customers",
+                "Contractor business app",
+            ],
+        },
+        {
+            name: "Pro",
+            icon: "lu-search",
+            description: "Growth, plus SEO so Google shows you more often",
+            monthly: "$XXX",
+            yearly: "$XXX",
+            includes: "Growth",
+            features: [
+                "Show up higher on Google and AI search (SEO)",
+                "Placeholder: more of what Pro adds",
+                "Placeholder: monthly report in plain words",
+            ],
+        },
+    ],
+    cta: "Book a call",
     perks: [
         {
             icon: "ph-file-x",
@@ -793,24 +862,6 @@ export const pricing = {
             description: "Setup, updates and help when you need it.",
         },
     ],
-    plan: {
-        name: "The Uplift system",
-        tag: "Monthly · no contract",
-        price: "$100",
-        period: "/month",
-        setup: "+ $100 one-time setup",
-        featuresTitle: "Everything in the system",
-        features: [
-            "Premium functional website",
-            "5-Star Magic Review Funnel",
-            "Missed call text back",
-            "One-Click Marketing Campaigns",
-            "Google Business Profile Management",
-            "Contractor Business Management App",
-            "Help whenever you need us",
-        ],
-        cta: "Book a call",
-    },
 };
 
 export const faq = {

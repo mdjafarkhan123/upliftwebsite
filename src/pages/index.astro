@@ -846,49 +846,129 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
         </div>
     </section>
 
-    <!-- SECTION: pricing -->
-    <section id="pricing" class="pricing" aria-labelledby="pricing-heading">
+    <!-- SECTION: pricing (v3): three plans. pricing.js shows the Monthly/Yearly switch and
+         swaps the prices; with scripts off the monthly prices show, each with its yearly
+         price under it. Phones swipe the plans, Growth first (native scroll-snap, swipe.js
+         moves the dots); from 992px they stand in a row with Growth raised in the middle. -->
+    <section id="pricing" class="pricing" aria-labelledby="pricing-heading" data-billing>
         <div class="pricing__wrapper container">
             <div class="pricing__intro">
                 <Badge title={pricing.badge} tone="soft" />
                 <h2 id="pricing-heading">{pricing.title}</h2>
                 <p class="pricing__description">{pricing.description}</p>
-            </div>
-            <div class="pricing__card">
-                <div class="pricing__card-top">
-                    <h3 class="pricing__plan">{pricing.plan.name}</h3>
-                    <p class="pricing__tag">{pricing.plan.tag}</p>
+                <div
+                    class="pricing__billing"
+                    role="group"
+                    aria-label={pricing.billing.label}
+                    data-billing-switch
+                    hidden
+                >
+                    <button
+                        type="button"
+                        class="pricing__period"
+                        aria-pressed="true"
+                        data-billing-option="monthly"
+                    >
+                        {pricing.billing.monthly}
+                    </button>
+                    <button
+                        type="button"
+                        class="pricing__period"
+                        aria-pressed="false"
+                        data-billing-option="yearly"
+                    >
+                        {pricing.billing.yearly}
+                        <span class="pricing__save">{pricing.billing.save}</span>
+                    </button>
                 </div>
-                <p class="pricing__price">
-                    <span class="pricing__amount">{pricing.plan.price}</span>
-                    {pricing.plan.period}
-                </p>
-                <p class="pricing__setup">{pricing.plan.setup}</p>
-                <h4
-                    id="pricing-features-heading"
-                    class="pricing__features-title"
+            </div>
+            <div class="pricing__plans" data-swipe>
+                <div
+                    class="pricing__track"
+                    role="region"
+                    aria-label={pricing.listLabel}
+                    tabindex="0"
+                    data-swipe-track
                 >
-                    {pricing.plan.featuresTitle}
-                </h4>
-                <ul
-                    class="pricing__features"
-                    aria-labelledby="pricing-features-heading"
-                >
-                    {pricing.plan.features.map((feature) => (
-                        <li>
-                            <span class="pricing__check" aria-hidden="true">
-                                <Icon name="lu-check" src="sprite" />
-                            </span>
-                            {feature}
-                        </li>
-                    ))}
-                </ul>
-                <Button
-                    title={pricing.plan.cta}
-                    link={bookingLink}
-                    type="accent"
-                    class="pricing__cta"
-                />
+                    <ul class="pricing__list">
+                        {pricing.plans.map((plan) => (
+                            <li
+                                class:list={[
+                                    "pricing__item",
+                                    { "pricing__item--featured": plan.tag },
+                                ]}
+                            >
+                                <article
+                                    class="pricing__card"
+                                    aria-labelledby={`pricing-${plan.name.toLowerCase()}`}
+                                >
+                                    <div class="pricing__head">
+                                        <div class="pricing__name-row">
+                                            <span class="pricing__icon" aria-hidden="true">
+                                                <Icon name={plan.icon} src="sprite" />
+                                            </span>
+                                            <h3
+                                                id={`pricing-${plan.name.toLowerCase()}`}
+                                                class="pricing__name"
+                                            >
+                                                {plan.name}
+                                            </h3>
+                                            {plan.tag && <p class="pricing__tag">{plan.tag}</p>}
+                                        </div>
+                                        <p class="pricing__summary">{plan.description}</p>
+                                        <p class="pricing__price">
+                                            <span class="pricing__amount" data-period="monthly">
+                                                {plan.monthly}
+                                            </span>
+                                            <span class="pricing__amount" data-period="yearly">
+                                                {plan.yearly}
+                                            </span>
+                                            <span class="pricing__per">{pricing.per}</span>
+                                        </p>
+                                        <p class="pricing__note">
+                                            <span data-period="monthly">
+                                                {pricing.note.monthly.replace("{price}", plan.yearly)}
+                                            </span>
+                                            <span data-period="yearly">{pricing.note.yearly}</span>
+                                        </p>
+                                    </div>
+                                    <div class="pricing__features">
+                                        {plan.includes && (
+                                            <p class="pricing__includes">
+                                                {pricing.includes} {plan.includes}
+                                            </p>
+                                        )}
+                                        <ul class="pricing__feature-list">
+                                            {plan.features.map((feature) => (
+                                                <li class="pricing__feature">
+                                                    <span class="pricing__check" aria-hidden="true">
+                                                        <Icon name="lu-check" src="sprite" />
+                                                    </span>
+                                                    {feature}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                    <Button
+                                        title={pricing.cta}
+                                        link={bookingLink}
+                                        type={plan.tag ? "accent" : "secondary"}
+                                        block
+                                        class="pricing__cta"
+                                    />
+                                </article>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <div class="pricing__controls" aria-hidden="true">
+                    <span class="pricing__dots">
+                        {pricing.plans.map((_, i) => (
+                            <span class:list={["pricing__dot", { "is-active": i === 0 }]} data-swipe-dot />
+                        ))}
+                    </span>
+                    <span class="pricing__hint">{pricing.swipeHint}</span>
+                </div>
             </div>
             <ul class="pricing__perks">
                 {pricing.perks.map((perk) => (
