@@ -1,7 +1,7 @@
 # 12 — Fiverr reviews, three price plans, and the "hard truth" story
 
 **Campaign:** website-redesign · **Reads:** the core in `docs/plans/website-redesign/plan.md`, then `how-the-site-looks.md` § Motion
-**Stage:** Build — claimed 2026-11-28 (session 2: Hard truth); design approved (v3 + v3.1)
+**Stage:** Build — paused by Jafar 2026-11-28 (claim released); design approved (v3 + v3.1)
 **Code:** on `main` (local commits, unpushed): hero, Reviews, Hard truth done; Pricing, About not started
 **Done when:** every piece of the approved design is built and checked at 390 and 1440 px, by keyboard, with scripts off and reduced motion
 
@@ -31,13 +31,14 @@ Built 2026-11-28: **hero** (`Rating.astro`), **Reviews** (`_reviews.scss`, `swip
 the steps and lights the desktop rail; `motion.js` fills `[data-text-fill] > p` by colour from the new
 `--color-text-unread` token and paints the highlight as the fill reaches it). The desktop column stays 500 px + letter
 when open (the open frame's 400/764 would re-wrap the letter already read). Left unused, not deleted:
-`_problem.scss` and the `problem` export. Next: **Pricing** (frames `Romwo`/`Thiv5`), then **About** (v3.1).
+`_problem.scss` and the `problem` export. **Pricing — Waiting to merge, half-done** on branch `wip/part-12-pricing` (commit a532fbf): `pricing` data (3 plans,
+`billing`, `note`; unused `featuresLabel` to drop), markup (`data-billing`, `data-swipe`), `lu-globe/trending-up/search`
+in `sprite.svg`. Still to do: rewrite `_pricing.scss` (frames `Romwo`/`Thiv5`; Growth `order:-1` on phones; 3-col
+row from 992), new early-loaded `pricing.js` (unhide switch, toggle `.is-yearly` + `aria-pressed`), make `swipe.js`
+use visual order, shared swipe mixin, check, merge to `main`. Yearly state reuses "paid yearly" — ask Jafar. Then **About** (v3.1).
 
 ## Proof
 
-- 2026-11-28, Playwright on `astro preview` (scratchpad, not kept), build passes, no console errors. Hero:
-  390/768/1440 match v3; Tab order and focus rings fine (desktop tab order ≠ visual order). Reviews: matches v3;
-  dots follow the swipe; arrow keys scroll the track; scripts off, all six cards show and swipe.
-- Hard truth, same setup: 390/1024/1200/1440 match the frames; Enter on the button opens, focus goes to Step 1,
-  button hidden, closing lines show, rail lights; scripts off, all steps and closing lines show with no button;
-  reduced motion, no split, full colour, opens without the transition.
+- 2026-11-28, Playwright on `astro preview`, build passes, no console errors. Hero and Reviews match v3 at
+  390/768/1440, keyboard and scripts-off fine. Hard truth matches at 390–1440; button, focus, rail, scripts off
+  and reduced motion checked.
