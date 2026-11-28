@@ -1,8 +1,9 @@
 /**
  * swipe.js
- * Phone sliders built on native scroll-snap (Reviews, and later Pricing): the cards swipe
+ * Phone sliders built on native scroll-snap (Reviews, Pricing): the cards swipe
  * without this module; it only moves the dots to the card in view. Safe on pages without
- * a [data-swipe] block, and idle where the track does not scroll (wider screens).
+ * a [data-swipe] block, and idle where the track does not scroll (wider screens). The
+ * dots follow the cards' visual order, which CSS may change (Pricing puts Growth first).
  */
 export function init() {
     document.querySelectorAll("[data-swipe]").forEach((block) => {
@@ -17,12 +18,13 @@ export function init() {
             // The card whose left edge is nearest the track's left edge is the current one;
             // at the very end, the last card.
             const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-            let current = items.length - 1;
+            const lefts = items.map((item) => item.getBoundingClientRect().left).sort((a, b) => a - b);
+            let current = lefts.length - 1;
             if (!atEnd) {
                 const left = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
                 let best = Infinity;
-                items.forEach((item, i) => {
-                    const distance = Math.abs(item.getBoundingClientRect().left - left);
+                lefts.forEach((itemLeft, i) => {
+                    const distance = Math.abs(itemLeft - left);
                     if (distance < best) {
                         best = distance;
                         current = i;

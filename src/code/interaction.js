@@ -20,6 +20,10 @@ if (document.querySelector(".projects")) {
 if (document.querySelector(".hard-truth")) {
     import("./modules/hard-truth.js").then((module) => module.init?.());
 }
+// Pricing: shows the Monthly/Yearly switch, which adds a row to the section.
+if (document.querySelector("[data-billing]")) {
+    import("./modules/pricing.js").then((module) => module.init?.());
+}
 const faq = document.querySelector(".faq");
 if (faq) {
     import("./modules/accordion.js").then((module) => {
@@ -66,11 +70,13 @@ const modules = {
     "[data-swipe]": () => import("./modules/swipe.js"),
 };
 
-function loadSection(element, loader) {
+// A selector may match several blocks (Reviews and Pricing both swipe): the module loads
+// when the first of them nears the viewport, and every one of them is marked enhanced.
+function loadSection(elements, loader) {
     loader()
         .then((module) => {
             module.init?.();
-            element.classList.add("is-enhanced");
+            elements.forEach((element) => element.classList.add("is-enhanced"));
         })
         .catch((error) =>
             console.error("Section enhancement unavailable:", error),
@@ -78,19 +84,19 @@ function loadSection(element, loader) {
 }
 
 for (const [selector, loader] of Object.entries(modules)) {
-    const element = document.querySelector(selector);
-    if (!element) continue;
+    const elements = [...document.querySelectorAll(selector)];
+    if (!elements.length) continue;
     if (!("IntersectionObserver" in window)) {
-        loadSection(element, loader);
+        loadSection(elements, loader);
         continue;
     }
     const observer = new IntersectionObserver(
         (entries) => {
             if (!entries.some((entry) => entry.isIntersecting)) return;
             observer.disconnect();
-            loadSection(element, loader);
+            loadSection(elements, loader);
         },
         { rootMargin: "200px" },
     );
-    observer.observe(element);
+    elements.forEach((element) => observer.observe(element));
 }
