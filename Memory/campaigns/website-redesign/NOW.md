@@ -8,7 +8,7 @@
 **Live:** Jafar pushed `main` on 2026-11-17 (commit "New website"): the redesign is live with "$XXX" prices,
 Sample app screens; step 9 checks done 2026-11-17 except the legal/404 restyle.
 
-**Current:** part 12 claimed 2026-11-28 (session 3: Pricing). **Now:** part 12 build — all sections built (hero, Reviews, Hard truth, Pricing, About); Jafar to review — [12](parts/12-reviews-pricing-story.md). Part 11 closed (v3 hero replaced it).
+**Current:** paused by Jafar 2026-11-28, no claims. **Next session:** part 12 build — all sections built (hero, Reviews, Hard truth, Pricing, About); Jafar to review — [12](parts/12-reviews-pricing-story.md). Part 11 closed (v3 hero replaced it).
 Waiting: part 7 Copy ([7](parts/7-copy.md)), part 9 legal/404 restyle ([9](parts/9-astro-build.md)), part 10 Speed
 (Jafar's push and PageSpeed — [10](parts/10-speed.md)).
 
