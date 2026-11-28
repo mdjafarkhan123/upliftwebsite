@@ -1,130 +1,274 @@
 @use "../../utils" as *;
 
-/* Pricing: one plan card, with the intro and three perks beside it on desktop. */
+/* Pricing (v3, Jafar 2026-11-27): three plans with a Monthly/Yearly switch, then the
+   three assurance lines. Phones swipe the plans, Growth first (native scroll-snap;
+   swipe.js moves the dots). From 992px they stand in a row, Growth raised in the middle.
+   Starter and Pro hold their name and price in a white panel; Growth is the dark card. */
 .pricing {
     padding-block: var(--space-fluid-2xl);
 
-    // Phones: intro, card, perks. Desktop: intro and perks left, card right.
     &__wrapper {
-        display: grid;
-        grid-template-areas:
-            "intro"
-            "card"
-            "perks";
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         gap: var(--space-xl);
     }
 
     &__intro {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-lg);
-        grid-area: intro;
+        align-items: center;
+        gap: var(--space-md);
+        text-align: center;
+
+        h2 {
+            max-width: 22ch;
+        }
     }
 
     &__description {
-        font-size: var(--fs-base);
-        line-height: 1.7;
+        font-size: var(--fs-md);
+        line-height: 1.5;
+    }
+
+    /* Monthly / Yearly: shown by pricing.js; without it the monthly prices stay, each
+       with its yearly price under it. */
+    &__billing {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-3xsm);
+        padding: var(--space-3xsm);
+        border-radius: var(--round-full);
+        background: var(--color-offwhite);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__period {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2xsm);
+        min-height: 44px;
+        padding: 10px 20px;
+        border: 0;
+        border-radius: var(--round-full);
+        background: none;
+        color: var(--color-text-dark);
+        font: inherit;
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        line-height: 1.5;
+        cursor: pointer;
+        transition:
+            background var(--transition),
+            color var(--transition),
+            box-shadow var(--transition);
+
+        &:has(.pricing__save) {
+            padding-right: var(--space-xsm);
+        }
+
+        &:hover {
+            color: var(--color-secondary);
+        }
+
+        &[aria-pressed="true"] {
+            background: var(--color-white);
+            box-shadow: 0 2px 8px rgb(12 26 19 / 8%);
+            color: var(--color-secondary);
+        }
+    }
+
+    &__save {
+        padding: 3px 8px;
+        border-radius: var(--round-full);
+        background: var(--color-brand-bright);
+        color: var(--color-secondary);
+        font-size: var(--fs-2xsm);
+        line-height: 1.5;
+    }
+
+    // Only the chosen period's price and note show.
+    [data-period="yearly"],
+    &.is-yearly [data-period="monthly"] {
+        display: none;
+    }
+
+    &.is-yearly [data-period="yearly"] {
+        display: inline;
+    }
+
+    &__plans {
+        width: 100%;
+    }
+
+    // The extra bottom room keeps Growth's glow from being cut off by the scroller.
+    &__track {
+        @include swipe-track;
+        margin-bottom: -40px;
+        padding-bottom: 40px;
+    }
+
+    &__list {
+        display: flex;
+        gap: var(--space-xsm);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item {
+        flex: 0 0 min(300px, 84%);
+        scroll-snap-align: start;
+
+        // Phones start on Growth (swipe.js reads the dots in this visual order).
+        &--featured {
+            order: -1;
+        }
     }
 
     &__card {
         display: flex;
         flex-direction: column;
-        grid-area: card;
-        padding: var(--space-lg);
-        border-radius: var(--round-xl);
-        background: var(--color-dark);
-        box-shadow: 0 24px 64px rgb(30 210 126 / 16%);
-        color: var(--color-text-white);
-    }
-
-    &__card-top {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
         justify-content: space-between;
-        gap: var(--space-2xsm);
+        gap: var(--space-lg);
+        height: 100%;
+        padding: 8px 8px 28px;
+        border-radius: var(--round-xl);
+        background: var(--color-offwhite);
     }
 
-    &__plan {
-        color: var(--color-white);
-        font-family: var(--font-body);
-        font-size: var(--fs-base);
-        font-weight: 600;
-        letter-spacing: 0;
+    &__head {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 20px 16px;
+        border-radius: var(--round-lg);
+        background: var(--color-white);
+        box-shadow: 0 8px 24px rgb(11 42 26 / 8%);
+    }
+
+    &__name-row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xsm);
+        min-height: 40px;
+    }
+
+    &__icon {
+        display: grid;
+        flex-shrink: 0;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: var(--round-md);
+        background: var(--color-primary-soft);
+        color: var(--color-primary);
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    &__name {
+        margin: 0;
+        color: var(--color-secondary);
+        font-size: var(--fs-xl);
+        letter-spacing: -0.4px;
+        line-height: 1.2;
     }
 
     &__tag {
+        margin-left: auto;
         padding: 4px 10px;
         border-radius: var(--round-full);
-        background: var(--color-primary-soft-dark);
-        color: var(--color-brand-bright);
-        font-size: var(--fs-xsm);
-        font-weight: 600;
-        line-height: 1.3;
+        background: var(--color-brand-bright);
+        color: var(--color-secondary);
+        font-size: var(--fs-2xsm);
+        font-weight: 700;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+
+    // Two lines tall on every card, so the prices line up across the row.
+    &__summary {
+        min-height: 4.2rem;
+        font-size: var(--fs-sm);
+        line-height: 1.5;
     }
 
     &__price {
         display: flex;
         align-items: baseline;
-        gap: var(--space-2xsm);
-        margin-top: var(--space-lg);
-        font-size: var(--fs-base);
+        gap: 6px;
+        padding-top: 6px;
+        color: var(--color-text-subtle);
+        font-size: var(--fs-sm);
         line-height: 1;
     }
 
     &__amount {
-        color: var(--color-white);
+        color: var(--color-secondary);
         font-family: var(--font-heading);
-        font-size: var(--fs-fluid-display);
+        font-size: 4.8rem;
         font-weight: 600;
-        letter-spacing: calc(-0.04em + var(--tracking-heading));
+        letter-spacing: -2px;
     }
 
-    &__setup {
-        margin-top: var(--space-xsm);
-        padding-bottom: var(--space-lg);
-        border-bottom: 1px solid var(--color-on-dark-line);
-        font-size: var(--fs-sm);
-    }
-
-    &__features-title {
-        margin-top: var(--space-lg);
-        color: var(--color-text-white);
-        font-family: var(--font-body);
+    &__note {
+        margin-top: -8px;
+        color: var(--color-text-subtle);
         font-size: var(--fs-xsm);
-        font-weight: 400;
-        line-height: 1.4;
-        letter-spacing: 0;
+        line-height: 1.3;
     }
 
+    // Fills the card, so the list follows the price and the button sits at the bottom.
     &__features {
         display: flex;
+        flex: 1;
         flex-direction: column;
-        gap: var(--space-xsm);
-        margin: var(--space-xsm) 0 var(--space-lg);
+        gap: 11px;
+        padding: var(--space-lg) 16px 0;
+    }
+
+    &__includes {
+        color: var(--color-primary);
+        font-size: var(--fs-xsm);
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        line-height: 1.3;
+    }
+
+    &__feature-list {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin: 0;
         padding: 0;
         list-style: none;
+    }
 
-        li {
-            display: flex;
-            align-items: center;
-            gap: var(--space-xsm);
-            color: var(--color-white);
-            font-size: var(--fs-base);
-            line-height: 1.3;
-        }
+    &__feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: var(--color-secondary);
+        font-size: var(--fs-sm);
+        line-height: 1.45;
     }
 
     &__check {
         display: grid;
-        place-items: center;
-        width: 22px;
-        height: 22px;
         flex-shrink: 0;
+        place-items: center;
+        width: 20px;
+        height: 20px;
         border-radius: var(--round-full);
-        background: var(--color-green-850);
-        color: var(--color-brand-bright);
+        background: var(--color-primary-soft);
+        color: var(--color-primary);
 
         .icon {
             width: 13px;
@@ -133,12 +277,100 @@
     }
 
     &__cta {
-        width: 100%;
-        min-height: 52px;
+        width: auto;
+        margin-inline: 16px;
+
+        .btn__icon {
+            width: 30px;
+            height: 30px;
+        }
     }
 
+    /* Growth: the dark card, without the white panel. */
+    &__item--featured &__card {
+        padding: 28px 24px;
+        background: var(--color-dark);
+        box-shadow: 0 24px 60px rgb(30 210 126 / 20%);
+    }
+
+    &__item--featured &__head {
+        padding: 0 0 14px;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    &__item--featured &__icon {
+        background: var(--color-green-850);
+        color: var(--color-brand-bright);
+    }
+
+    &__item--featured &__name,
+    &__item--featured &__amount,
+    &__item--featured &__feature {
+        color: var(--color-white);
+    }
+
+    &__item--featured &__summary,
+    &__item--featured &__price,
+    &__item--featured &__note {
+        color: var(--color-text-white);
+    }
+
+    &__item--featured &__features {
+        padding: 20px 0 0;
+        border-top: 1px solid var(--color-on-dark-line);
+    }
+
+    &__item--featured &__includes {
+        color: var(--color-brand-bright);
+    }
+
+    &__item--featured &__check {
+        background: var(--color-primary-soft-dark);
+        color: var(--color-brand-bright);
+    }
+
+    &__item--featured &__cta {
+        margin-inline: 0;
+    }
+
+    &__controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: var(--space-md);
+    }
+
+    &__dots {
+        display: flex;
+        gap: 6px;
+    }
+
+    &__dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--color-border);
+        transition:
+            width var(--transition),
+            background var(--transition);
+
+        &.is-active {
+            width: 18px;
+            background: var(--color-primary);
+        }
+    }
+
+    &__hint {
+        color: var(--color-text-subtle);
+        font-size: var(--fs-xsm);
+    }
+
+    /* Every plan: the three assurance lines. */
     &__perks {
-        grid-area: perks;
+        display: grid;
+        width: 100%;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -148,7 +380,7 @@
         display: flex;
         align-items: center;
         gap: var(--space-sm);
-        padding-block: var(--space-sm);
+        padding-block: 18px;
         border-top: 1px solid var(--color-border-light);
         font-size: var(--fs-xsm);
         line-height: 1.4;
@@ -156,11 +388,11 @@
 
     &__perk-icon {
         display: grid;
+        flex-shrink: 0;
         place-items: center;
         width: 40px;
         height: 40px;
-        flex-shrink: 0;
-        border-radius: var(--round-sm);
+        border-radius: var(--round-md);
         background: var(--color-primary-soft);
         color: var(--color-primary);
 
@@ -179,43 +411,85 @@
     &__perk-title {
         color: var(--color-secondary);
         font-size: var(--fs-base);
-        font-weight: 500;
+        font-weight: 600;
     }
 
     @include respond-to("tablet") {
-        &__description {
-            font-size: var(--fs-md);
-            line-height: 1.6;
-        }
-
-        &__card {
-            padding: var(--space-3xl);
-        }
-
-        &__price {
-            margin-top: var(--space-xl);
-        }
-
-        &__amount {
-            font-size: 7.2rem;
+        &__wrapper {
+            gap: 48px;
         }
     }
 
+    /* From 992px: the three plans in a row; Growth stands taller in the middle. */
     @include respond-to("laptop") {
-        &__wrapper {
-            grid-template-columns: minmax(0, 624fr) minmax(0, 540fr);
-            grid-template-rows: auto 1fr;
-            grid-template-areas:
-                "intro card"
-                "perks card";
-            column-gap: 96px;
-            row-gap: 40px;
-            align-items: start;
+        &__intro h2 {
+            max-width: none;
         }
 
-        &__intro {
-            align-self: end;
-            padding-top: 38px;
+        &__track {
+            margin: 0;
+            padding: 0;
+            overflow: visible;
+        }
+
+        &__list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--space-md);
+            padding-block: var(--space-lg);
+        }
+
+        // Starter and Pro share the row's height; Growth reaches 24px past it each way.
+        &__item--featured {
+            order: 0;
+            margin-block: calc(-1 * var(--space-lg));
+        }
+
+        &__card {
+            gap: 28px;
+            padding: 8px 8px 36px;
+        }
+
+        &__head {
+            padding: 28px 28px 20px;
+        }
+
+        &__amount {
+            font-size: 5.6rem;
+        }
+
+        &__features {
+            gap: var(--space-xsm);
+            padding-inline: 28px;
+        }
+
+        &__feature-list {
+            gap: var(--space-xsm);
+        }
+
+        &__cta {
+            margin-inline: 28px;
+        }
+
+        &__item--featured &__card {
+            padding: 60px 36px;
+        }
+
+        &__item--featured &__head {
+            padding: 0 0 14px;
+        }
+
+        &__item--featured &__features {
+            padding: var(--space-lg) 0 0;
+        }
+
+        &__controls {
+            display: none;
+        }
+
+        &__perks {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            column-gap: 28px;
         }
     }
 }

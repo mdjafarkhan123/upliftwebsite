@@ -795,7 +795,6 @@ export const pricing = {
         yearly: "paid yearly",
     },
     includes: "Everything in",
-    featuresLabel: "What {plan} includes",
     listLabel: "Price plans",
     swipeHint: "Swipe for more",
     plans: [

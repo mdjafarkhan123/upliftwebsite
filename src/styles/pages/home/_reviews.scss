@@ -109,21 +109,7 @@
 
     /* Phones: a sideways track that bleeds to the panel's edges. */
     &__track {
-        margin-inline: -18px;
-        padding-inline: 18px;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory;
-        scroll-padding-inline: 18px;
-        scrollbar-width: none;
-
-        &::-webkit-scrollbar {
-            display: none;
-        }
-
-        &:focus-visible {
-            outline-offset: -3px;
-        }
+        @include swipe-track;
     }
 
     &__list {

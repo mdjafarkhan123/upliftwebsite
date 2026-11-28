@@ -17,3 +17,23 @@
         @warn "Unknown device '#{$device}'. Available options: #{map.keys($breakpoints)}";
     }
 }
+
+// Phone slider track (Reviews, Pricing): a native scroll-snap row that bleeds past the
+// container's side margin. swipe.js only moves the dots.
+@mixin swipe-track($bleed: 18px) {
+    margin-inline: -$bleed;
+    padding-inline: $bleed;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: $bleed;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &:focus-visible {
+        outline-offset: -3px;
+    }
+}
