@@ -846,41 +846,15 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
         </div>
     </section>
 
-    <!-- SECTION: pricing (v3): three plans. pricing.js shows the Monthly/Yearly switch and
-         swaps the prices; with scripts off the monthly prices show, each with its yearly
-         price under it. Phones swipe the plans, Growth first (native scroll-snap, swipe.js
+    <!-- SECTION: pricing (v3): three plans, billed monthly (no yearly option, Jafar
+         2026-11-28). Phones swipe the plans, Growth first (native scroll-snap, swipe.js
          moves the dots); from 992px they stand in a row with Growth raised in the middle. -->
-    <section id="pricing" class="pricing" aria-labelledby="pricing-heading" data-billing>
+    <section id="pricing" class="pricing" aria-labelledby="pricing-heading">
         <div class="pricing__wrapper container">
             <div class="pricing__intro">
                 <Badge title={pricing.badge} tone="soft" />
                 <h2 id="pricing-heading">{pricing.title}</h2>
                 <p class="pricing__description">{pricing.description}</p>
-                <div
-                    class="pricing__billing"
-                    role="group"
-                    aria-label={pricing.billing.label}
-                    data-billing-switch
-                    hidden
-                >
-                    <button
-                        type="button"
-                        class="pricing__period"
-                        aria-pressed="true"
-                        data-billing-option="monthly"
-                    >
-                        {pricing.billing.monthly}
-                    </button>
-                    <button
-                        type="button"
-                        class="pricing__period"
-                        aria-pressed="false"
-                        data-billing-option="yearly"
-                    >
-                        {pricing.billing.yearly}
-                        <span class="pricing__save">{pricing.billing.save}</span>
-                    </button>
-                </div>
             </div>
             <div class="pricing__plans" data-swipe>
                 <div
@@ -917,19 +891,8 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                                         </div>
                                         <p class="pricing__summary">{plan.description}</p>
                                         <p class="pricing__price">
-                                            <span class="pricing__amount" data-period="monthly">
-                                                {plan.monthly}
-                                            </span>
-                                            <span class="pricing__amount" data-period="yearly">
-                                                {plan.yearly}
-                                            </span>
+                                            <span class="pricing__amount">{plan.price}</span>
                                             <span class="pricing__per">{pricing.per}</span>
-                                        </p>
-                                        <p class="pricing__note">
-                                            <span data-period="monthly">
-                                                {pricing.note.monthly.replace("{price}", plan.yearly)}
-                                            </span>
-                                            <span data-period="yearly">{pricing.note.yearly}</span>
                                         </p>
                                     </div>
                                     <div class="pricing__features">

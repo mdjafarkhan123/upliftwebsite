@@ -1,7 +1,7 @@
 @use "../../utils" as *;
 
-/* Pricing (v3, Jafar 2026-11-27): three plans with a Monthly/Yearly switch, then the
-   three assurance lines. Phones swipe the plans, Growth first (native scroll-snap;
+/* Pricing (v3, Jafar 2026-11-27): three plans, billed monthly only, then the three
+   assurance lines. Phones swipe the plans, Growth first (native scroll-snap;
    swipe.js moves the dots). From 992px they stand in a row, Growth raised in the middle.
    Starter and Pro hold their name and price in a white panel; Growth is the dark card. */
 .pricing {
@@ -29,75 +29,6 @@
     &__description {
         font-size: var(--fs-md);
         line-height: 1.5;
-    }
-
-    /* Monthly / Yearly: shown by pricing.js; without it the monthly prices stay, each
-       with its yearly price under it. */
-    &__billing {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-3xsm);
-        padding: var(--space-3xsm);
-        border-radius: var(--round-full);
-        background: var(--color-offwhite);
-
-        &[hidden] {
-            display: none;
-        }
-    }
-
-    &__period {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2xsm);
-        min-height: 44px;
-        padding: 10px 20px;
-        border: 0;
-        border-radius: var(--round-full);
-        background: none;
-        color: var(--color-text-dark);
-        font: inherit;
-        font-size: var(--fs-sm);
-        font-weight: 600;
-        line-height: 1.5;
-        cursor: pointer;
-        transition:
-            background var(--transition),
-            color var(--transition),
-            box-shadow var(--transition);
-
-        &:has(.pricing__save) {
-            padding-right: var(--space-xsm);
-        }
-
-        &:hover {
-            color: var(--color-secondary);
-        }
-
-        &[aria-pressed="true"] {
-            background: var(--color-white);
-            box-shadow: 0 2px 8px rgb(12 26 19 / 8%);
-            color: var(--color-secondary);
-        }
-    }
-
-    &__save {
-        padding: 3px 8px;
-        border-radius: var(--round-full);
-        background: var(--color-brand-bright);
-        color: var(--color-secondary);
-        font-size: var(--fs-2xsm);
-        line-height: 1.5;
-    }
-
-    // Only the chosen period's price and note show.
-    [data-period="yearly"],
-    &.is-yearly [data-period="monthly"] {
-        display: none;
-    }
-
-    &.is-yearly [data-period="yearly"] {
-        display: inline;
     }
 
     &__plans {
@@ -218,13 +149,6 @@
         letter-spacing: -2px;
     }
 
-    &__note {
-        margin-top: -8px;
-        color: var(--color-text-subtle);
-        font-size: var(--fs-xsm);
-        line-height: 1.3;
-    }
-
     // Fills the card, so the list follows the price and the button sits at the bottom.
     &__features {
         display: flex;
@@ -312,8 +236,7 @@
     }
 
     &__item--featured &__summary,
-    &__item--featured &__price,
-    &__item--featured &__note {
+    &__item--featured &__price {
         color: var(--color-text-white);
     }
 

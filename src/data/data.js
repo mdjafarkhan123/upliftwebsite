@@ -786,7 +786,8 @@ export const process = {
 /**
  * Pricing (v3, Jafar 2026-11-27): three plans. Growth is the $100 system; Pro is Growth plus
  * SEO. The plan copy is a placeholder Jafar will rewrite; Pro's price and its
- * "Placeholder:" lines wait for him. No setup fee for now (Jafar, 2026-11-28). Phones show
+ * "Placeholder:" lines wait for him. No setup fee for now, and monthly billing only, no
+ * yearly option (Jafar, 2026-11-28). Phones show
  * the plans as a slider, Growth first. `perks` apply to every plan. `icon` names a symbol
  * in public/sprite.svg.
  */
@@ -795,18 +796,7 @@ export const pricing = {
     title: "Pick the plan that fits your business",
     description:
         "No contract on any plan. Start small and move up when you're ready.",
-    billing: {
-        label: "Billing period",
-        monthly: "Monthly",
-        yearly: "Yearly",
-        save: "Save 20%",
-    },
     per: "/month",
-    // Under the price: with Monthly chosen ({price} is the yearly price), and with Yearly.
-    note: {
-        monthly: "or {price}/month, paid yearly",
-        yearly: "paid yearly",
-    },
     includes: "Everything in",
     listLabel: "Price plans",
     swipeHint: "Swipe for more",
@@ -815,8 +805,7 @@ export const pricing = {
             name: "Starter",
             icon: "lu-globe",
             description: "A website that wins trust",
-            monthly: "$50",
-            yearly: "$40",
+            price: "$50",
             features: [
                 "Professional website, built for you",
                 "Hosting and updates",
@@ -830,8 +819,7 @@ export const pricing = {
             icon: "lu-trending-up",
             tag: "Most popular",
             description: "Website plus the marketing that brings jobs",
-            monthly: "$100",
-            yearly: "$80",
+            price: "$100",
             includes: "Starter",
             features: [
                 "Google Business Profile, set up and kept up to date",
@@ -846,8 +834,7 @@ export const pricing = {
             name: "Pro",
             icon: "lu-search",
             description: "Growth, plus SEO so Google shows you more often",
-            monthly: "$XXX",
-            yearly: "$XXX",
+            price: "$XXX",
             includes: "Growth",
             features: [
                 "Show up higher on Google and AI search (SEO)",

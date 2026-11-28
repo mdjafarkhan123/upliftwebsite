@@ -14,7 +14,7 @@
   "We do this on the Pro plan", Step 3 advice only; Uplift sets up the Facebook page. Scroll fill to "right
   order." (plan § Motion); fold with Step 1 peeking, "Read the 3 steps, in order" (`aria-expanded`, open with
   scripts off); the letter's last lines close the open steps (no band). h2 line 2 is a grey span.
-- **Pricing:** Starter, Growth ($100/mo), Pro (= Growth + SEO); Monthly/Yearly switch; copy is placeholder Jafar
+- **Pricing:** Starter, Growth ($100/mo), Pro (= Growth + SEO); **monthly only, no yearly** (Jafar 2026-11-28); copy is placeholder Jafar
   rewrites; **no setup fee for now** (lines hidden in `design.pen`). Starter/Pro: white head panel in the card.
 - **About** merges Why choose us: approved copy in v3.1; phones get their own layout (name under the statement,
   icon + title rows); desktop cards in a row.
@@ -28,9 +28,9 @@ icons, raised Growth, "Book a call" on all, the assurance strip; phones: sliders
 
 All built 2026-11-28. **Hero** (`Rating.astro`); **Reviews** (`_reviews.scss`, `swipe.js`); **Hard truth**
 (`#hard-truth` replaces `#problem`; early `hard-truth.js` folds the steps; `motion.js` fills `[data-text-fill] > p`
-via `--color-text-unread`; desktop column stays 500 px open, so the letter never re-wraps); **Pricing** (early
-`pricing.js` shows the switch; `swipe-track` mixin; `swipe.js` dots in visual order; `interaction.js` observes every
-`[data-swipe]`; Yearly note stays "paid yearly", Jafar left it to me); **About** (`about.reasons`, `#why-us` removed).
+via `--color-text-unread`; desktop column stays 500 px open, so the letter never re-wraps); **Pricing** (monthly only:
+switch, `pricing.js` and yearly prices removed, hidden in `design.pen`; `swipe-track` mixin; `swipe.js` dots in visual
+order; `interaction.js` observes every `[data-swipe]`); **About** (`about.reasons`, `#why-us` removed).
 Unused, not deleted: `_problem.scss`, `_reason.scss`, the `problem` and `reason` exports, branch `wip/part-12-pricing`.
 Next: Jafar reviews part 12 locally; then the done-check closes it.
 
@@ -41,5 +41,5 @@ Next: Jafar reviews part 12 locally; then the done-check closes it.
   and reduced motion checked.
 - About: 390/768/1024/1440 match `fn0w7`/`I7Wpm`, scripts off and motion fine. `/tmp` (tmpfs) fills to
   100% now and then from outside the site, crashing headless Chrome; rerun when it frees.
-- Pricing: 390–1440 match `Thiv5`/`Romwo`; dots follow; switch by click and keyboard; scripts off shows monthly
-  prices with yearly notes; motion and reduced motion fine.
+- Pricing: 390–1440 match `Thiv5`/`Romwo`; dots follow; monthly only, re-checked after the yearly removal;
+  scripts off, motion and reduced motion fine.

@@ -20,10 +20,6 @@ if (document.querySelector(".projects")) {
 if (document.querySelector(".hard-truth")) {
     import("./modules/hard-truth.js").then((module) => module.init?.());
 }
-// Pricing: shows the Monthly/Yearly switch, which adds a row to the section.
-if (document.querySelector("[data-billing]")) {
-    import("./modules/pricing.js").then((module) => module.init?.());
-}
 const faq = document.querySelector(".faq");
 if (faq) {
     import("./modules/accordion.js").then((module) => {
