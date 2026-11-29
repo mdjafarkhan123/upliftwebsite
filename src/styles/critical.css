@@ -55,6 +55,9 @@
     --color-warning-marker: #f5c451;
     --color-warning-soft: #fff4d6;
     --color-inverse-accent: #d9ffea;
+    --color-fiverr: #1dbf73;
+    --color-upwork: #14a800;
+    --color-dribbble: #ea4c89;
     --fs-3xsm: 1.1rem;
     --fs-2xsm: 1.2rem;
     --fs-xsm: 1.3rem;
@@ -599,7 +602,7 @@ p strong {
 }
 
 /* Hero (v3, Jafar approved 2026-11-27): badge, headline, description, Book a call and the
-   Fiverr rating. */
+   rating. */
 .hero {
     padding-bottom: var(--space-sm);
 }
@@ -694,8 +697,45 @@ p strong {
     color: inherit;
     transform: rotate(45deg);
 }
-/* Fiverr rating (components/Rating.astro): in the hero, and on dark in Reviews. */
+/* A review platform's round mark (Fiverr, Upwork, Dribbble): in the rating's logo stack
+   and on each review card. --mark-ring is the colour behind it, so stacked marks read
+   as separate coins. */
+.source-mark {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--round-full);
+    background: var(--color-secondary);
+    color: var(--color-white);
+}
+.source-mark .icon {
+    width: 50%;
+    height: 50%;
+}
+.source-mark--fiverr {
+    background: var(--color-fiverr);
+}
+.source-mark--fiverr .icon {
+    width: 46%;
+    height: 46%;
+}
+.source-mark--upwork {
+    background: var(--color-upwork);
+}
+.source-mark--dribbble {
+    background: var(--color-white);
+    color: var(--color-dribbble);
+}
+.source-mark--dribbble .icon {
+    width: 100%;
+    height: 100%;
+}
+
+/* Jafar's rating (components/Rating.astro): in the hero, and on dark in Reviews. */
 .rating {
+    --mark-ring: var(--color-offwhite);
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -703,10 +743,14 @@ p strong {
     font-size: var(--fs-sm);
     line-height: 1.5;
 }
-.rating__logo {
-    width: 54px;
-    height: 16px;
-    color: var(--color-secondary);
+.rating__sources {
+    display: flex;
+}
+.rating__source {
+    box-shadow: 0 0 0 2px var(--mark-ring);
+}
+.rating__source + .rating__source {
+    margin-left: -5px;
 }
 .rating__stars {
     display: flex;
@@ -721,17 +765,19 @@ p strong {
     color: var(--color-secondary);
     font-weight: 700;
 }
+/* The hero's rating jumps down to Reviews, so its arrow points down. */
 .rating__arrow {
     width: 14px;
     height: 14px;
     color: var(--color-primary);
+    transform: rotate(90deg);
     transition: transform var(--transition);
 }
 .rating:hover .rating__count {
     text-decoration: underline;
 }
 .rating:hover .rating__arrow {
-    transform: translate(2px, -2px);
+    transform: rotate(90deg) translateX(2px);
 }
 
 /* 480px */

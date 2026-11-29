@@ -40,6 +40,11 @@
         color: var(--color-text-dark);
     }
 
+    // Jafar's byline signs the letter (components/Byline.astro).
+    &__byline {
+        margin-top: var(--space-2xsm);
+    }
+
     /* Step rail: desktop only, once the steps are open. */
     &__rail {
         display: none;

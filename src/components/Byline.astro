@@ -1,0 +1,39 @@
+---
+/**
+ * Jafar's byline: a pill with his picture, name and role. The picture is his initials
+ * until `founder.photo` in data.js holds his photo (Jafar will add it later, 2026-11-29).
+ * Jafar approved the component, 2026-11-29.
+ * - Hard truth: light, under the heading, so the letter reads as his.
+ * - About: dark, under the statement.
+ * The photo is decorative (his name sits beside it), so its alt text is empty.
+ */
+import { Image } from "astro:assets";
+import { founder } from "../data/data.js";
+
+interface Props {
+    tone?: "light" | "dark";
+    class?: string;
+}
+const { tone = "light", class: className } = Astro.props;
+---
+
+<p class:list={["byline", { "byline--dark": tone === "dark" }, className]}>
+    <span class="byline__avatar" aria-hidden="true">
+        {founder.photo ? (
+            <Image
+                src={founder.photo}
+                alt=""
+                width={96}
+                height={96}
+                loading="lazy"
+                class="byline__photo"
+            />
+        ) : (
+            founder.initials
+        )}
+    </span>
+    <span class="byline__author">
+        <strong>{founder.name}</strong>
+        <span>{founder.role}</span>
+    </span>
+</p>

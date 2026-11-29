@@ -199,6 +199,7 @@ const RISE = [
     ".reviews__proof",
     ".reviews__card",
     "main .badge:not(.hero .badge)",
+    ".hard-truth__byline",
     ".hard-truth__step",
     ".hard-truth__more",
     ".projects__description",

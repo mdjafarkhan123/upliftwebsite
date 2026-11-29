@@ -5,6 +5,7 @@ import Icon from "../components/Svg.astro";
 import Button from "../components/Button.astro";
 import Badge from "../components/Badge.astro";
 import Rating from "../components/Rating.astro";
+import Byline from "../components/Byline.astro";
 import homeStyle from "../styles/pages/home/home.scss?url";
 import { publicSite, hero, brandLogo, rating, reviews } from "../data/data.js";
 import { process as processData, pricing } from "../data/data.js";
@@ -23,6 +24,8 @@ const pad = (i) => String(i + 1).padStart(2, "0");
 import Accordion from "../components/Accordion.astro";
 import { about, contractors, faq, cta } from "../data/data.js";
 const bookingLink = publicSite.booking.url || publicSite.booking.fallbackUrl;
+// Review profiles by id: each review card names its platform (reviews section).
+const reviewSource = Object.fromEntries(rating.sources.map((source) => [source.id, source]));
 // Trades split into equal sideways rows (contractors section).
 const tradesPerRow = Math.ceil(
     contractors.contractors.length / contractors.rows,
@@ -100,7 +103,8 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
         </div>
     </section>
 
-    <!-- SECTION: reviews (v3): Jafar's Fiverr rating and six real reviews. Phones swipe
+    <!-- SECTION: reviews (v3): Jafar's rating across Fiverr, Upwork and Dribbble, and ten
+         real reviews, each marked with its platform. Phones swipe
          the cards (native scroll-snap, swipe.js moves the dots); wider screens show them
          as a two-column wall beside the summary. -->
     <section id="reviews" class="reviews" aria-labelledby="reviews-heading">
@@ -126,7 +130,7 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                                                 src="abovethefold"
                                                 className="reviews__fact-logo"
                                                 role="img"
-                                                aria-label={rating.source}
+                                                aria-label={reviewSource.fiverr.name}
                                             />
                                         )}
                                     </span>
@@ -135,7 +139,7 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                         </ul>
                         <a
                             class="reviews__more"
-                            href={rating.url}
+                            href={reviewSource.fiverr.url}
                             target="_blank"
                             rel="noopener"
                         >
@@ -165,19 +169,23 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                                             <span
                                                 class="reviews__stars"
                                                 role="img"
-                                                aria-label={reviews.starsLabel}
+                                                aria-label={item.starsLabel || reviews.starsLabel}
                                             >
                                                 {Array.from({ length: 5 }, () => (
                                                     <Icon name="ph-star" src="abovethefold" aria-hidden="true" />
                                                 ))}
                                             </span>
-                                            <Icon
-                                                name="fiverr"
-                                                src="abovethefold"
-                                                className="reviews__source"
+                                            <span
+                                                class={`reviews__source source-mark source-mark--${item.source}`}
                                                 role="img"
-                                                aria-label={rating.source}
-                                            />
+                                                aria-label={reviewSource[item.source].name}
+                                            >
+                                                <Icon
+                                                    name={`${item.source}-mark`}
+                                                    src="abovethefold"
+                                                    aria-hidden="true"
+                                                />
+                                            </span>
                                         </div>
                                         <blockquote class="reviews__quote">
                                             <p>“{item.quote}”</p>
@@ -192,12 +200,6 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                                                     <span class="reviews__country">{item.country}</span>
                                                 </span>
                                             </span>
-                                            {item.repeat && (
-                                                <span class="reviews__repeat">
-                                                    <Icon name="lu-repeat" aria-hidden="true" />
-                                                    {item.repeat}
-                                                </span>
-                                            )}
                                         </figcaption>
                                     </figure>
                                 </li>
@@ -219,7 +221,8 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
 
     <!-- SECTION: hard truth (v3): Jafar's letter, word for word. It fills word by word as you
          scroll (motion.js); hard-truth.js folds the three steps behind a button, so with
-         scripts off they show open. From 1200px the heading stays in view beside the letter,
+         scripts off they show open. Jafar's byline under the heading signs the letter.
+         From 1200px the heading stays in view beside the letter,
          and once the steps are open a rail under it shows which steps you have reached. -->
     <section id="hard-truth" class="hard-truth" aria-labelledby="hard-truth-heading">
         <div class="hard-truth__wrapper container">
@@ -230,6 +233,7 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                         {hardTruth.title}<br />
                         <span class="hard-truth__title-soft">{hardTruth.titleSoft}</span>
                     </h2>
+                    <Byline class="hard-truth__byline" />
                 </div>
                 <ol class="hard-truth__rail" aria-hidden="true" data-hard-truth-rail>
                     {hardTruth.steps.map((step, i) => (
@@ -964,15 +968,7 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                     </div>
                     <div class="about__story">
                         <p class="about__statement">{about.statement}</p>
-                        <p class="about__byline">
-                            <span class="about__avatar" aria-hidden="true">
-                                {about.author.initials}
-                            </span>
-                            <span class="about__author">
-                                <strong>{about.author.name}</strong>
-                                <span>{about.author.role}</span>
-                            </span>
-                        </p>
+                        <Byline tone="dark" class="about__byline" />
                     </div>
                 </div>
                 <div class="about__promise">

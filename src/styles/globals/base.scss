@@ -56,6 +56,75 @@ summary {
     min-height: 44px;
 }
 
+/* Jafar's byline (components/Byline.astro): a pill like the site's badges, with his
+   picture (initials until his photo is added), name and role. Light under the Hard
+   truth heading; dark in About. */
+.byline {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 5px 22px 5px 5px;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--round-full);
+    background: var(--color-offwhite);
+    line-height: 1.25;
+
+    &__avatar {
+        display: grid;
+        flex-shrink: 0;
+        place-items: center;
+        overflow: hidden;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--round-full);
+        background: var(--color-dark);
+        color: var(--color-brand-bright);
+        font-family: var(--font-heading);
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    &__photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__author {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        color: var(--color-text-subtle);
+        font-size: var(--fs-xsm);
+
+        strong {
+            color: var(--color-secondary);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+    }
+
+    &--dark {
+        border-color: var(--color-on-dark-line);
+        background: var(--color-green-800);
+    }
+
+    &--dark &__avatar {
+        background: var(--color-brand-bright);
+        color: var(--color-dark);
+    }
+
+    &--dark &__author {
+        color: var(--color-text-faint);
+
+        strong {
+            color: var(--color-white);
+        }
+    }
+}
+
 /* Smooth scrolling on desktop (Lenis, from motion.js). */
 html.lenis {
     height: auto;

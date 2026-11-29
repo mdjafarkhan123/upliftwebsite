@@ -1,11 +1,11 @@
 ---
 /**
- * Jafar's Fiverr rating: the Fiverr logo, five stars, the score and the review count
- * (Jafar approved the component, 2026-11-27). The logo names the source, so screen
- * readers hear "Fiverr" from its label.
- * - Hero: small, a link to his profile in a new tab.
- * - Reviews: large on dark, the section's headline; not a link (the section has its
- *   own "Read all" link).
+ * Jafar's rating across his review profiles: the overlapping platform marks, five
+ * stars, the score and the total review count (Jafar approved the component,
+ * 2026-11-27; the logo stack and combined count, 2026-11-29). The marks name the
+ * sources, so screen readers hear them from the group's label.
+ * - Hero: small, a link down to the Reviews section.
+ * - Reviews: large on dark, the section's headline; not a link.
  */
 import Icon from "./Svg.astro";
 import { rating } from "../data/data.js";
@@ -23,9 +23,7 @@ const {
     class: className,
 } = Astro.props;
 const Tag = link ? "a" : "p";
-const linkAttrs = link
-    ? { href: rating.url, target: "_blank", rel: "noopener" }
-    : {};
+const linkAttrs = link ? { href: rating.href } : {};
 ---
 
 <Tag
@@ -36,13 +34,13 @@ const linkAttrs = link
     ]}
     {...linkAttrs}
 >
-    <Icon
-        name="fiverr"
-        src="abovethefold"
-        className="rating__logo"
-        role="img"
-        aria-label={rating.source}
-    />
+    <span class="rating__sources" role="img" aria-label={rating.sourcesLabel}>
+        {rating.sources.map((source) => (
+            <span class={`rating__source source-mark source-mark--${source.id}`}>
+                <Icon name={`${source.id}-mark`} src="abovethefold" aria-hidden="true" />
+            </span>
+        ))}
+    </span>
     <span class="rating__stars" aria-hidden="true">
         {Array.from({ length: 5 }, () => (
             <Icon name="ph-star" src="abovethefold" />
@@ -51,10 +49,9 @@ const linkAttrs = link
     <span class="rating__score">{rating.score}</span>
     <span class="visually-hidden">{rating.outOf}</span>
     <span class="rating__count">{rating.count}</span>
-    {link && <span class="visually-hidden">{rating.newTab}</span>}
     {link && (
         <Icon
-            name="lu-arrow-up-right"
+            name="lu-arrow-right"
             src="abovethefold"
             className="rating__arrow"
             aria-hidden="true"

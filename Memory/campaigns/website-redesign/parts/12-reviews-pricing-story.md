@@ -9,7 +9,9 @@
 
 - **Reviews:** Fiverr profile `fiverr.com/coder_jafar`: 5.0, 82 reviews (one is 3.7 stars, so never "82
   five-star reviews"). The logo, not the word, names the source. Projects: 200+, 120+ on Fiverr.
-- **Hard truth** replaces the problem section; letter word for word
+- **Platforms (11-29):** Upwork 5.0, 5.0, 4.9 (2 written), Dribbble 5.0. Logo stack +
+  "5.0 · 86 reviews", never "3 platforms"; 10 static cards with `source-mark`, no repeat-client tags; hero links to `#reviews`.
+- **Hard truth** replaces the problem section; `Byline` under the h2 (11-29); letter word for word
   ([hard-truth-original.md](../../../../docs/redesign/hard-truth-original.md)). Uplift does SEO, not ads: Step 2
   "We do this on the Pro plan", Step 3 advice only; Uplift sets up the Facebook page. Scroll fill to "right
   order." (plan § Motion); fold with Step 1 peeking, "Read the 3 steps, in order" (`aria-expanded`, open with
@@ -31,13 +33,13 @@ All built 2026-11-28. **Hero** (`Rating.astro`); **Reviews** (`_reviews.scss`, `
 via `--color-text-unread`; desktop column stays 500 px open, so the letter never re-wraps); **Pricing** (monthly only:
 switch, `pricing.js` and yearly prices removed, hidden in `design.pen`; `swipe-track` mixin; `swipe.js` dots in visual
 order; `interaction.js` observes every `[data-swipe]`); **About** (`about.reasons`, `#why-us` removed).
-Unused, not deleted: `_problem.scss`, `_reason.scss`, the `problem` and `reason` exports, branch `wip/part-12-pricing`.
+Unused, kept: `_problem.scss`, `_reason.scss`, `problem`/`reason` exports, branch `wip/part-12-pricing`.
 Next: Jafar reviews part 12 locally; then the done-check closes it.
 
 ## Proof
 
-- 2026-11-28, Playwright on `astro preview`, build passes, no console errors. Hero and Reviews match v3 at
-  390/768/1440, keyboard and scripts-off fine. Hard truth matches at 390–1440; button, focus, rail, scripts off
+- 2026-11-28, Playwright on `astro preview`, build passes, no console errors. Hero, Reviews match v3 at
+  390/768/1440, keyboard and scripts-off fine. Platforms: 390/1440, 2026-11-29. Hard truth matches at 390–1440; button, focus, rail, scripts off
   and reduced motion checked.
 - About: 390/768/1024/1440 match `fn0w7`/`I7Wpm`, scripts off and motion fine. `/tmp` (tmpfs) fills to
   100% now and then from outside the site, crashing headless Chrome; rerun when it frees.

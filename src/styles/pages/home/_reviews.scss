@@ -1,8 +1,8 @@
 @use "../../utils" as *;
 
-/* Reviews (v3, Jafar 2026-11-27): the Fiverr rating heads a dark panel; six real reviews
-   follow. Phones swipe the cards (native scroll-snap; swipe.js moves the dots). From
-   768px they form a two-column wall with the second column set lower; from 1200px the
+/* Reviews (v3, Jafar 2026-11-27): the rating across Fiverr, Upwork and Dribbble heads a
+   dark panel; ten real reviews follow, each with its platform's mark (2026-11-29).
+   Phones swipe the cards (native scroll-snap; swipe.js moves the dots). From 768px they form a two-column wall with the second column set lower; from 1200px the
    summary sits beside the wall and stays in view while it scrolls. */
 .reviews {
     padding-top: 28px;
@@ -155,9 +155,8 @@
     }
 
     &__source {
-        width: 48px;
-        height: 14px;
-        color: var(--color-secondary);
+        width: 28px;
+        height: 28px;
     }
 
     &__quote {
@@ -220,26 +219,6 @@
     &__country {
         color: var(--color-text-subtle);
         font-size: var(--fs-xsm);
-    }
-
-    &__repeat {
-        display: inline-flex;
-        flex-shrink: 0;
-        align-items: center;
-        gap: 5px;
-        padding: 4px 10px 4px 8px;
-        border-radius: var(--round-full);
-        background: var(--color-primary-soft);
-        color: var(--color-primary);
-        font-size: var(--fs-2xsm);
-        font-weight: 600;
-        line-height: 1.6;
-        white-space: nowrap;
-
-        .icon {
-            width: 12px;
-            height: 12px;
-        }
     }
 
     &__controls {
@@ -351,8 +330,8 @@
     }
 }
 
-/* The large Fiverr rating on dark (components/Rating.astro), the section's headline: the
-   logo above, then the score beside the stars and the review count. */
+/* The large rating on dark (components/Rating.astro), the section's headline: the
+   platform marks above, then the score beside the stars and the review count. */
 .rating--large {
     display: grid;
     grid-template-areas:
@@ -364,11 +343,19 @@
     column-gap: 14px;
     line-height: 1.4;
 
-    .rating__logo {
+    .rating__sources {
         grid-area: logo;
-        width: 84px;
-        height: 25px;
         margin-bottom: var(--space-xsm);
+    }
+
+    .rating__source {
+        width: 36px;
+        height: 36px;
+        box-shadow: 0 0 0 3px var(--mark-ring);
+    }
+
+    .rating__source + .rating__source {
+        margin-left: -7px;
     }
 
     .rating__score {
@@ -398,10 +385,17 @@
     }
 
     @include respond-to("desktop") {
-        .rating__logo {
-            width: 104px;
-            height: 31px;
+        .rating__sources {
             margin-bottom: var(--space-sm);
+        }
+
+        .rating__source {
+            width: 44px;
+            height: 44px;
+        }
+
+        .rating__source + .rating__source {
+            margin-left: -9px;
         }
 
         .rating__stars .icon {
@@ -412,9 +406,9 @@
 }
 
 .rating--dark {
+    --mark-ring: var(--color-dark);
     color: var(--color-text-white);
 
-    .rating__logo,
     .rating__score {
         color: var(--color-white);
     }

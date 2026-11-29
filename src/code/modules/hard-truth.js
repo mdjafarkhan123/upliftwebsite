@@ -13,7 +13,9 @@ const DESKTOP = "(min-width: 1200px)";
 const REACHED_AT = 0.6;
 
 function initRail(section) {
-    const railSteps = [...section.querySelectorAll("[data-hard-truth-rail] li")];
+    const railSteps = [
+        ...section.querySelectorAll("[data-hard-truth-rail] li"),
+    ];
     const steps = [...section.querySelectorAll("[data-hard-truth-step]")];
     if (!railSteps.length || railSteps.length !== steps.length) return;
     const desktop = window.matchMedia(DESKTOP);
@@ -62,14 +64,21 @@ export function init() {
             peek.style.removeProperty("overflow");
         };
         const to = peek.scrollHeight;
-        if (parseFloat(getComputedStyle(peek).transitionDuration) > 0 && to > from) {
+        if (
+            parseFloat(getComputedStyle(peek).transitionDuration) > 0 &&
+            to > from
+        ) {
             peek.style.overflow = "hidden";
             peek.style.maxHeight = `${from}px`;
             void peek.offsetHeight; // Apply the start height before the transition.
             peek.style.maxHeight = `${to}px`;
             // The fade's own transition also ends here; wait for the height.
             const onEnd = (event) => {
-                if (event.target !== peek || event.propertyName !== "max-height") return;
+                if (
+                    event.target !== peek ||
+                    event.propertyName !== "max-height"
+                )
+                    return;
                 peek.removeEventListener("transitionend", onEnd);
                 done();
             };

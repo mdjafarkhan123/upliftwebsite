@@ -2,7 +2,7 @@
 
 Jafar, 2026-11-27: use this word for word, nothing else. Never shorten or rephrase it; long parts may only be folded
 behind "Read more". Heading and badge (also his): badge "Hard truths for contractors", h2 "Know the hard truth.
-Understand what your business needs next."
+Understand what your business needs next." Badge changed to "Straight talk for contractors" (Jafar, 2026-11-29).
 
 ---
 

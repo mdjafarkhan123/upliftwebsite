@@ -74,7 +74,6 @@ export const publicSite = {
 
 /* ============================ About section ============================ */
 export const hero = {
-    // v3 hero (Jafar approved, 2026-11-27): the price and the two promises in the badge.
     badge: "$100 a month · No contract · Done for you",
     title: {
         start: "Website design &",
@@ -87,69 +86,92 @@ export const hero = {
     secondaryCta: { label: "See what's included", href: "#pricing" },
 };
 
-/**
- * Jafar's rating on Fiverr (checked 2026-11-27): 5.0 from 82 reviews. One review is
- * 3.7 stars, so never call them "82 five-star reviews". The Fiverr logo, not the word,
- * names the source wherever the rating shows (Jafar, 2026-11-27).
- */
 export const rating = {
-    source: "Fiverr",
-    url: "https://www.fiverr.com/coder_jafar",
+    sources: [
+        { id: "fiverr", name: "Fiverr", url: "https://www.fiverr.com/coder_jafar" },
+        { id: "upwork", name: "Upwork", url: "https://www.upwork.com/freelancers/~01a42f93cda30a0887" },
+        { id: "dribbble", name: "Dribbble", url: "https://dribbble.com/mdjafar123/reviews" },
+    ],
+    sourcesLabel: "Fiverr, Upwork and Dribbble",
     score: "5.0",
     outOf: "out of 5,",
-    count: "82 reviews",
+    count: "86 reviews",
+    href: "#reviews",
     newTab: "(opens in a new tab)",
 };
 
-/**
- * Reviews (v3, Jafar 2026-11-27): six of his Fiverr reviews, copied word for word, in the
- * order the phone slider shows them. `repeat` marks a returning client. Facts checked
- * 2026-11-27: 200+ projects in total, 120+ of them on Fiverr.
- */
 export const reviews = {
     title: "Reviews",
-    lead: "Every Uplift website is built by our founder, who has built websites for businesses on Fiverr since 2021. These are real reviews from those clients, copied word for word.",
+    lead: "Every Uplift website is built by Jafar, who has been building websites for businesses worldwide since 2021. Here are some real reviews from those clients, copied word for word.",
     facts: [
         { value: "200+", label: "projects in total" },
         { value: "120+", label: "projects on", source: true },
     ],
     more: "Read all 82 reviews",
-    listLabel: "Client reviews from Fiverr",
+    listLabel: "Client reviews from Fiverr, Upwork and Dribbble",
     starsLabel: "5 out of 5 stars",
     swipeHint: "Swipe for more",
     items: [
         {
+            source: "fiverr",
             name: "alicelyapkova",
             country: "United States",
             quote: "coder_jafar has already completed 3 projects for me and every time he delivered before the expected date. He's easy to communicate with, quick to respond and very detail oriented.",
-            repeat: "3 projects",
         },
         {
+            source: "upwork",
+            name: "Bookkeeping business",
+            country: "United States",
+            quote: "It not only meets but exceeds my expectations. You went above and beyond to bring this project to life within an incredibly short timeframe, and your attention to detail, creativity, and dedication truly shone through.",
+            starsLabel: "4.9 out of 5 stars",
+        },
+        {
+            source: "fiverr",
             name: "benita_bell",
             country: "United States",
             quote: "Md Jafar did an amazing job helping with my companies website. He was very efficient and friendly, and listened to every little detail I kept wanting to change.",
         },
         {
+            source: "dribbble",
+            name: "AY-Legal",
+            country: "United Kingdom",
+            quote: "Very fast and professional delivery, communication was good and fast. Jafar understood completely what i needed from min 1! Overall a very good expirience, i recommend.",
+        },
+        {
+            source: "fiverr",
             name: "vikrantdwivedi",
             country: "Canada",
             quote: "He is very quick in his response and as well as with suggestion in case you need it… he delivered the site before the timeline.",
         },
         {
+            source: "upwork",
+            name: "Adam",
+            country: "Canada",
+            quote: "Jafar was great to work with, he delivered our project above and beyond expectations and within our tight time frame. I would 100% recommend working with him.",
+        },
+        {
+            source: "fiverr",
             name: "ezechiel89",
             country: "United States",
             quote: "2nd project and still amazed by the detail of his work… always open even after delivery to help with the system maintenance or other stuff",
-            repeat: "2nd project",
         },
         {
+            source: "fiverr",
+            name: "doofie",
+            country: "United Arab Emirates",
+            quote: "Jafar is awesome! He did everything I requested and I am very happy with the final result. I have finally found my go-to web developer… If you're looking for a hassle-free web design, your search is over!",
+        },
+        {
+            source: "fiverr",
             name: "sookyoahn",
             country: "United States",
             quote: "Great guy to work with. My website came out perfect and the job was completed ahead of schedule.",
         },
         {
+            source: "fiverr",
             name: "shawnalumm",
             country: "Spain",
             quote: "Great work again! This is my sixth time working with Jafar!",
-            repeat: "6th project",
         },
     ],
 };
@@ -207,8 +229,18 @@ export const problem = {
  * scroll, up to "right order." (motion.js); an array paragraph is one paragraph on desktop
  * and separate lines on phones. `name` labels a step in the desktop step rail.
  */
+// Jafar's byline (components/Byline.astro): under the Hard truth heading and in About.
+// `photo`: import his photo from src/assets/images and set it here; until then the
+// byline shows his initials.
+export const founder = {
+    name: "Jafar Khan",
+    role: "Founder",
+    initials: "JK",
+    photo: null,
+};
+
 export const hardTruth = {
-    badge: "Hard truths for contractors",
+    badge: "Straight talk for contractors",
     title: "Know the hard truth.",
     titleSoft: "Understand what your business needs next.",
     letter: [
@@ -316,11 +348,6 @@ export const about = {
     title: "Why Uplift Contractor exists",
     statement:
         "Most contractors know they need a proper marketing system, but don't have the time to learn it. So we build it for you, in the right order, and keep it running.",
-    author: {
-        name: "Jafar Khan",
-        role: "Founder",
-        initials: "JK",
-    },
     promise:
         "We help contractors grow and expand in the easiest and most affordable way possible.",
     // `icon` names a symbol in public/sprite.svg (Phosphor fill).
@@ -992,7 +1019,7 @@ export const legalPages = {
             {
                 id: "privacy-the-uplift-phone-app",
                 title: "The Uplift phone app",
-                body: "<p>Contractors and their teams can use the Uplift app on Android phones. It asks for each permission only when the feature needs it, and saying no never stops the rest of the app working.</p><ul><li><strong>Location.</strong> Read only at the moment someone clocks in or out or starts or ends a visit, and only while the app is open. It is saved with that time entry for their business. The app never tracks anyone in the background. With location off, times are saved without a place.</li><li><strong>Camera and microphone.</strong> Used only when you take photos or videos of your work, or call a customer from your business number.</li><li><strong>Calls and voicemail.</strong> If a business turns on call recording, callers hear a notice first, and the call is recorded. Callers can also leave voicemails. Recordings and voicemails can be turned into written transcripts by Twilio. They belong to that business, only its team can open them, and they are handled like its other customer records.</li><li><strong>Contacts.</strong> Read only when you choose \"Add from contacts\", and then only the one contact you pick.</li><li><strong>Notifications.</strong> Sent through Google Firebase, so you hear about new messages, calls and jobs.</li><li><strong>Work saved with no signal</strong> stays on the phone until it uploads, and is removed from the phone when you sign out.</li></ul><p>The app has no ads and no tracking for advertising. Everything it sends goes to your business's account, under the same rules as the rest of this page.</p>",
+                body: '<p>Contractors and their teams can use the Uplift app on Android phones. It asks for each permission only when the feature needs it, and saying no never stops the rest of the app working.</p><ul><li><strong>Location.</strong> Read only at the moment someone clocks in or out or starts or ends a visit, and only while the app is open. It is saved with that time entry for their business. The app never tracks anyone in the background. With location off, times are saved without a place.</li><li><strong>Camera and microphone.</strong> Used only when you take photos or videos of your work, or call a customer from your business number.</li><li><strong>Calls and voicemail.</strong> If a business turns on call recording, callers hear a notice first, and the call is recorded. Callers can also leave voicemails. Recordings and voicemails can be turned into written transcripts by Twilio. They belong to that business, only its team can open them, and they are handled like its other customer records.</li><li><strong>Contacts.</strong> Read only when you choose "Add from contacts", and then only the one contact you pick.</li><li><strong>Notifications.</strong> Sent through Google Firebase, so you hear about new messages, calls and jobs.</li><li><strong>Work saved with no signal</strong> stays on the phone until it uploads, and is removed from the phone when you sign out.</li></ul><p>The app has no ads and no tracking for advertising. Everything it sends goes to your business\'s account, under the same rules as the rest of this page.</p>',
             },
             {
                 id: "privacy-who-helps-us-run-the-service",
