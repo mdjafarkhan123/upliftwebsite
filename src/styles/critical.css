@@ -54,6 +54,7 @@
     --color-warning-dark: #8a5f00;
     --color-warning-marker: #f5c451;
     --color-warning-soft: #fff4d6;
+    --color-star: #f5a70a;
     --color-inverse-accent: #d9ffea;
     --color-fiverr: #1dbf73;
     --color-upwork: #14a800;
@@ -601,8 +602,8 @@ p strong {
     transform: none;
 }
 
-/* Hero (v3, Jafar approved 2026-11-27): badge, headline, description, Book a call and the
-   rating. */
+/* Hero (v3, Jafar approved 2026-11-27; reordered 2026-11-29): the rating, headline,
+   description, Book a call and See what's included, then the plan terms. */
 .hero {
     padding-bottom: var(--space-sm);
 }
@@ -680,7 +681,7 @@ p strong {
     width: 40px;
     height: 40px;
 }
-/* On phones "See what's included" is a text link under the rating, so Book a call is
+/* On phones "See what's included" is a text link under Book a call, so Book a call is
    the one button (Jafar approved, 2026-11-27). */
 .hero__actions .hero__included {
     width: auto;
@@ -696,6 +697,31 @@ p strong {
     background: none;
     color: inherit;
     transform: rotate(45deg);
+}
+/* The plan terms under the buttons: the answer to "what does it cost, what's the catch".
+   Each term keeps its icon on its line; one line from 390px, two and one below. */
+.hero__terms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-dark);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+}
+.hero__term {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+.hero__term-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--color-primary);
 }
 /* A review platform's round mark (Fiverr, Upwork, Dribbble): in the rating's logo stack
    and on each review card. --mark-ring is the colour behind it, so stacked marks read
@@ -733,7 +759,9 @@ p strong {
     height: 100%;
 }
 
-/* Jafar's rating (components/Rating.astro): in the hero, and on dark in Reviews. */
+/* Jafar's rating (components/Rating.astro): in the hero, and on dark in Reviews. Small
+   (hero): one line of the logo stack, stars, score, count and arrow. Stars are amber,
+   the colour people read as a rating (Jafar, 2026-11-29). */
 .rating {
     --mark-ring: var(--color-offwhite);
     display: inline-flex;
@@ -748,14 +776,33 @@ p strong {
 }
 .rating__source {
     box-shadow: 0 0 0 2px var(--mark-ring);
+    transition: transform 0.7s var(--ease-out);
 }
 .rating__source + .rating__source {
     margin-left: -5px;
 }
+/* Hovering the logo stack spreads the coins so each logo shows whole; they slide back
+   together slowly when the mouse leaves (Jafar, 2026-11-29). Transforms only, so the
+   text beside never moves. Small: the outer coins step out to either side. */
+.rating {
+    --spread: 7px;
+}
+.rating__sources:hover .rating__source,
+.rating:focus-visible .rating__source {
+    transition-duration: 0.35s;
+}
+.rating__sources:hover .rating__source:first-child,
+.rating:focus-visible .rating__source:first-child {
+    transform: translateX(calc(var(--spread) * -1));
+}
+.rating__sources:hover .rating__source:last-child,
+.rating:focus-visible .rating__source:last-child {
+    transform: translateX(var(--spread));
+}
 .rating__stars {
     display: flex;
     gap: 2px;
-    color: var(--color-primary);
+    color: var(--color-star);
 }
 .rating__stars .icon {
     width: 16px;
@@ -773,7 +820,7 @@ p strong {
     transform: rotate(90deg);
     transition: transform var(--transition);
 }
-.rating:hover .rating__count {
+a.rating:hover .rating__count {
     text-decoration: underline;
 }
 .rating:hover .rating__arrow {
@@ -782,11 +829,14 @@ p strong {
 
 /* 480px */
 @media (min-width: 480px) {
-    /* The two buttons side by side, the rating on its own row below them. */
+    .hero__terms {
+        column-gap: 20px;
+    }
+    /* The two buttons side by side. */
     .hero__actions {
         flex-flow: row wrap;
         justify-content: center;
-        gap: 28px var(--space-xsm);
+        gap: var(--space-sm) var(--space-xsm);
     }
     .hero__actions .btn {
         width: auto;
@@ -815,11 +865,6 @@ p strong {
     }
     .hero__actions .hero__included:hover .btn__icon {
         transform: rotate(45deg);
-    }
-    .hero__rating {
-        order: 3;
-        flex-basis: 100%;
-        justify-content: center;
     }
 }
 

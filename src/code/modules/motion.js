@@ -192,8 +192,6 @@ function initHeadings() {
 /* Cards and supporting text ------------------------------------------------- */
 
 const RISE = [
-    ".technology__label",
-    ".technology__logos li",
     ".rating--large",
     ".reviews__lead",
     ".reviews__proof",
@@ -230,6 +228,34 @@ function initRise() {
         once: true,
         onEnter: (batch) =>
             gsap.to(batch, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: EASE,
+                stagger: 0.08,
+                overwrite: true,
+                clearProps: "transform,opacity",
+            }),
+    });
+}
+
+/**
+ * The "Powered by trusted technology" strip rises as one: the label, then the logos.
+ * In the batch above the label (shorter, centred beside the logos) crossed the trigger
+ * line a few pixels after them, so on some window heights the logos showed on load and
+ * the label waited for a scroll (Jafar, 2026-11-29). The strip's own top triggers both.
+ */
+function initTechnology() {
+    const strip = document.querySelector(".technology__wrapper");
+    if (!strip) return;
+    const parts = strip.querySelectorAll(".technology__label, .technology__logos li");
+    gsap.set(parts, { opacity: 0, y: 32 });
+    ScrollTrigger.create({
+        trigger: strip,
+        start: REVEAL_START,
+        once: true,
+        onEnter: () =>
+            gsap.to(parts, {
                 opacity: 1,
                 y: 0,
                 duration: 0.8,
@@ -387,6 +413,7 @@ export async function init() {
     initTextFill();
     initHeadings();
     initRise();
+    initTechnology();
     initMagnetic(mm);
     watchHeight();
     ScrollTrigger.refresh();

@@ -146,7 +146,7 @@
     &__stars {
         display: flex;
         gap: 3px;
-        color: var(--color-primary);
+        color: var(--color-star);
 
         .icon {
             width: 15px;
@@ -358,6 +358,21 @@
         margin-left: -7px;
     }
 
+    /* The logos have their own row here, so on hover the coins fan out to the right. */
+    --spread: 9px;
+
+    .rating__sources:hover .rating__source:first-child {
+        transform: none;
+    }
+
+    .rating__sources:hover .rating__source:nth-child(2) {
+        transform: translateX(var(--spread));
+    }
+
+    .rating__sources:hover .rating__source:last-child {
+        transform: translateX(calc(var(--spread) * 2));
+    }
+
     .rating__score {
         grid-area: score;
         font-family: var(--font-heading);
@@ -398,6 +413,8 @@
             margin-left: -9px;
         }
 
+        --spread: 11px;
+
         .rating__stars .icon {
             width: 22px;
             height: 22px;
@@ -414,6 +431,6 @@
     }
 
     .rating__stars {
-        color: var(--color-brand-bright);
+        color: var(--color-star);
     }
 }

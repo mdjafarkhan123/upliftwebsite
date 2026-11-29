@@ -543,7 +543,7 @@
 
         &__item-title {
             display: block;
-            margin-right: 326px;
+            max-width: 760px;
             margin-bottom: var(--space-md);
             color: var(--color-white);
             font-size: var(--fs-fluid-md);
@@ -558,8 +558,15 @@
         }
 
         &__text {
-            margin-right: 326px;
+            max-width: 760px;
             padding-bottom: var(--space-3xl);
+        }
+
+        /* Room for the sample phone, only when it shows (data.js showSamples). */
+        &__item--with-phone &__item-title,
+        &__item--with-phone &__text {
+            max-width: none;
+            margin-right: 326px;
         }
 
         &__description {

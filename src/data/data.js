@@ -74,7 +74,13 @@ export const publicSite = {
 
 /* ============================ About section ============================ */
 export const hero = {
-    badge: "$100 a month · No contract · Done for you",
+    // The plan terms under the buttons, each after its icon (Jafar, 2026-11-29; was the
+    // badge on top). `icon` is a symbol in public/abovethefold.svg.
+    terms: [
+        { icon: "lu-wallet", text: "$100 a month" },
+        { icon: "lu-file-x", text: "No contract" },
+        { icon: "lu-wrench", text: "Done for you" },
+    ],
     title: {
         start: "Website design &",
         middle: "marketing systems for",
@@ -410,8 +416,11 @@ export const services = {
     title: "Simple systems that actually work.",
     highlight: "No degrees required.",
     tabsLabel: "Our services",
-    // Opens "Missed call text back" first, as in the approved design.
-    activeIndex: 2,
+    // The first service opens first (Jafar, 2026-11-29).
+    activeIndex: 0,
+    // The sample phone beside each service (desktop). Off for now (Jafar, 2026-11-29);
+    // set to true to show them again. Each service keeps its `sample`.
+    showSamples: false,
     sampleLabel: "Sample",
     phoneLabel: "Sample phone screen",
     phoneTime: "9:41",

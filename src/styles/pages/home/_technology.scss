@@ -36,11 +36,13 @@
             flex-shrink: 0;
         }
 
+        // Solid dark logos, not faded grey or full colour (Jafar, 2026-11-29): they read
+        // clearly and leave the colour to the brand green and Book a call.
         img {
             width: auto;
             height: 22px;
-            opacity: 0.55;
-            filter: grayscale(1);
+            opacity: 0.85;
+            filter: brightness(0);
         }
     }
 

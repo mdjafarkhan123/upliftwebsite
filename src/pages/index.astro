@@ -38,7 +38,7 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
 <Layout>
     <section id="hero" class="hero" aria-labelledby="hero-heading">
         <div class="hero__panel panel">
-            <Badge title={hero.badge} />
+            <Rating class="hero__rating" />
             <h1 id="hero-heading">
                 <span class="hero__line">{hero.title.start}</span>{" "}
                 <span class="hero__pill" aria-hidden="true">
@@ -64,11 +64,11 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                 ))}
             </h1>
             <p class="hero__description" set:html={hero.description} />
-            <!-- Phones: Book a call, the rating, then the text link; wider screens: the
-                 two buttons side by side with the rating below (critical.css). -->
+            <!-- The rating leads, above the headline; the plan terms sit under the
+                 buttons. Phones: Book a call, then "See what's included" as a text link;
+                 wider screens: the two buttons side by side (critical.css). -->
             <div class="hero__actions">
                 <Button title={hero.cta} link={bookingLink} data-hero-book="" />
-                <Rating class="hero__rating" />
                 <Button
                     title={hero.secondaryCta.label}
                     link={hero.secondaryCta.href}
@@ -76,6 +76,19 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                     class="hero__included"
                 />
             </div>
+            <ul class="hero__terms">
+                {hero.terms.map((term) => (
+                    <li class="hero__term">
+                        <Icon
+                            name={term.icon}
+                            src="abovethefold"
+                            className="hero__term-icon"
+                            aria-hidden="true"
+                        />
+                        {term.text}
+                    </li>
+                ))}
+            </ul>
         </div>
     </section>
 
@@ -384,7 +397,14 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                         <div class="services__items">
                             {services.content.map((service, i) => (
                                 <article
-                                    class="services__item"
+                                    class:list={[
+                                        "services__item",
+                                        {
+                                            "services__item--with-phone":
+                                                services.showSamples &&
+                                                service.sample,
+                                        },
+                                    ]}
                                     id={`service-${i + 1}`}
                                 >
                                     <h3 class="services__item-heading">
@@ -453,7 +473,7 @@ const tradeRows = Array.from({ length: contractors.rows }, (_, i) =>
                                                     ))}
                                             </ul>
                                         </div>
-                                        {service.sample && (
+                                        {services.showSamples && service.sample && (
                                             <div class="services__phone-wrap">
                                                 <div
                                                     class="services__phone"
