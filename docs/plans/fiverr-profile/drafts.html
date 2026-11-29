@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiverr Draft Preview</title>
+<style>
+@font-face { font-family: "Inter"; src: url("../../../public/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --primary: #037741; --primary-soft: #e2f0e7; --ink: #0c1a13; --text: #56655c; --subtle: #6b7a71;
+  --bg: #f2f4ef; --card: #fff; --border: #d5ded8; --dark: #0b3d26; --bright: #1ed27e;
+  --error: #b42318; --warn-bg: #fff6db; --warn: #7a5a00;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Inter", Arial, sans-serif; }
+.top { background: var(--dark); color: #fff; padding: 40px 16px 32px; }
+.wrap { max-width: 880px; margin: 0 auto; }
+.top h1 { margin: 0 0 8px; font-size: clamp(26px, 5vw, 36px); line-height: 1.15; }
+.top p { margin: 0; color: #a9c4b4; max-width: 640px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; font-size: 14px; color: #a9c4b4; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+.legend .l-now::before { background: #8a958e; } .legend .l-new::before { background: var(--bright); } .legend .l-ask::before { background: #f5b70a; }
+main { padding: 24px 16px 64px; }
+.decided { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 28px; }
+.decided h2 { font-size: 15px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .06em; color: var(--primary); }
+.decided ul { margin: 0; padding-left: 20px; color: var(--text); }
+.section-title { font-size: 22px; margin: 40px 0 6px; }
+.section-sub { margin: 0 0 16px; color: var(--subtle); }
+.field { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px; overflow: hidden; }
+.field__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); background: #fafbf9; flex-wrap: wrap; }
+.field__where { font-weight: 600; }
+.field__where small { display: block; font-weight: 400; color: var(--subtle); font-size: 13px; }
+.field__tag { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
+.field__tag--keep { background: #eef0ee; color: var(--subtle); }
+.field__body { padding: 16px 20px 18px; display: grid; gap: 14px; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; }
+.now .label { color: #8a958e; }
+.now .text { color: #8a958e; font-size: 15px; white-space: pre-line; }
+.new .label { color: var(--primary); }
+.new .text { white-space: pre-line; border-left: 3px solid var(--bright); padding: 2px 0 2px 14px; }
+.count { font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--subtle); }
+.count--over { color: var(--error); font-weight: 700; }
+.why { font-size: 14px; color: var(--text); background: var(--bg); border-radius: 10px; padding: 10px 14px; }
+.why strong { color: var(--ink); }
+.ask { font-size: 14px; color: var(--warn); background: var(--warn-bg); border-radius: 10px; padding: 10px 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 14px; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: #fff; }
+.chip--new { border-color: var(--bright); background: var(--primary-soft); }
+.chip--off { text-decoration: line-through; color: #8a958e; }
+.pkgs { display: grid; gap: 12px; }
+@media (min-width: 720px) { .pkgs { grid-template-columns: repeat(3, 1fr); } }
+.pkg { border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.pkg--pop { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+.pkg h4 { margin: 0; font-size: 17px; }
+.pkg .price { font-size: 26px; font-weight: 700; margin: 4px 0 8px; }
+.pkg .price small { font-size: 14px; font-weight: 500; color: var(--subtle); }
+.pkg .text { border: 0; padding: 0; font-size: 15px; }
+.pkg dl { margin: 10px 0 0; font-size: 14px; color: var(--text); display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+.pkg dt { color: var(--subtle); }
+.pkg dd { margin: 0; }
+.faq { border-top: 1px solid var(--border); padding-top: 12px; }
+.faq:first-child { border-top: 0; padding-top: 0; }
+.faq .q { font-weight: 600; margin-bottom: 4px; }
+.gallery { display: grid; gap: 12px; }
+@media (min-width: 720px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+.shot { border: 1px dashed var(--primary); border-radius: 12px; padding: 14px; font-size: 14px; color: var(--text); background: #fbfdfb; }
+.shot b { display: block; color: var(--ink); margin-bottom: 4px; }
+footer { color: var(--subtle); font-size: 13px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Fiverr profile and gig — draft</h1>
+    <p>Every place on Fiverr that changes, in the order you'd edit it. Grey is what's live now; green is what I propose. Nothing is on Fiverr yet. Read it, then tell me what to change.</p>
+    <div class="legend"><span class="l-now">Now on Fiverr</span><span class="l-new">Proposed</span><span class="l-ask">Needs your answer</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="decided">
+    <h2>Already agreed</h2>
+    <ul>
+      <li>Fiverr and Uplift show the same person offering the same thing. Getting new Fiverr orders isn't the goal.</li>
+      <li>We follow Fiverr's rules: no link to upliftcontractor.com, no contact outside Fiverr.</li>
+      <li>Rewrite the gig that has 81 reviews; never delete it. Leave the two paused gigs as they are.</li>
+      <li>Turn on Fiverr's "unavailable" mode later, not now.</li>
+    </ul>
+  </div>
+
+  <!-- ================= PROFILE ================= -->
+  <h2 class="section-title">1. Your profile</h2>
+  <p class="section-sub">fiverr.com/coder_jafar: the page the site's "Read all 82 reviews" button opens.</p>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">Display name <small>Profile › top</small></div><span class="field__tag field__tag--keep">Keep</span></div>
+    <div class="field__body">
+      <div class="new"><div class="label">Stays</div><div class="text">Jafar Khan</div></div>
+      <div class="why">The site credits these reviews to "our founder, Jafar". The logo is already your profile photo, so both places already look like one brand.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">One-liner <small>Profile › under your name</small></div><span class="field__tag">Rewrite</span></div>
+    <div class="field__body">
+      <div class="now"><div class="label">Now</div><div class="text">200 Plus Successful Projects Delivered, Let's Build Yours</div></div>
+      <div class="new"><div class="label">Proposed <span class="count" data-limit="70"></span></div><div class="text">Websites &amp; marketing systems for contractors &amp; home service pros</div></div>
+      <div class="why"><strong>Why:</strong> It's the site's hero headline, word for word, so a visitor sees the same promise in both places. It also drops the project-count boast.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">About <small>Profile › About</small></div><span class="field__tag">Rewrite</span></div>
+    <div class="field__body">
+      <div class="now"><div class="label">Now</div><div class="text">Since 2020 I have developed a wide range of dynamic websites using the WordPress CMS that are modern, lightweight, fast-loading, and designed to convert.
+
+Client satisfaction is my top priority. I take time to understand your needs/goals, deeply think about the best solutions, finally collaborate with you to deliver results that will meet (most of the time exceed) your expectations. After the website launch I just dont disappear, I provide after-sales support.
+
+Lets build something amazing together 🤝. Still unsure? Just give me a try, I am confident you will be impressed!</div></div>
+      <div class="new"><div class="label">Proposed <span class="count" data-limit="600"></span></div><div class="text">I'm Jafar Khan, the founder of Uplift Contractor. We're a team of specialists who build websites and marketing systems for contractors and home service pros, like roofers, plumbers, landscapers and more.
+
+Many excellent contractors still rely on word of mouth. But when homeowners need a contractor, they search online. If they can't find your business, those jobs go to your competitors. We fix that by putting the essential systems in place to help you win more work.
+
+We build, set up and manage the whole system for you. All you need to do is use it consistently.</div></div>
+      <div class="why"><strong>Why:</strong> This is your version 1 from Draft.md, trimmed from 760 characters to fit Fiverr's 600. It keeps your order: who we are, the problem (word of mouth only, jobs going to competitors), the fix, then "we manage it, you use it". Cut to save space: "heavily… and referrals to grow their businesses", "there's a much bigger opportunity online that many contractors are missing", "often", "may end up", and the last line "You focus on running your business." Fiverr allows 150–600 characters. Naming the company with no link or contact details is within Fiverr's rules.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">Experience headline <small>Profile › years of experience</small></div><span class="field__tag">Fix</span></div>
+    <div class="field__body">
+      <div class="now"><div class="label">Now</div><div class="text">6 years · building website and system</div></div>
+      <div class="new"><div class="label">Proposed</div><div class="text">5 years · building websites and marketing systems</div></div>
+      <div class="why"><strong>Why:</strong> You've built websites professionally since February 2021. That's 5 full years as of now, and it matches the site's "since 2021" and your Fiverr "Member since Feb 2021". It becomes 6 in February 2027.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">Work experience <small>Profile › Work experience (empty now)</small></div><span class="field__tag">Add</span></div>
+    <div class="field__body">
+      <div class="new"><div class="label">Proposed</div><div class="text">Title: Founder
+Company: Uplift Contractor
+Dates: 2026 – present
+Description: I lead a team of specialists that builds and runs websites and marketing systems for contractors and home service businesses.</div></div>
+      <div class="why"><strong>Why:</strong> This is the clearest "same person" signal, and naming your company in this field is what Fiverr made it for. There's no link or contact detail. It also raises your profile strength from 10/12 to 11/12.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">Skills and expertise <small>Profile › Skills (chosen from Fiverr's list)</small></div><span class="field__tag">Update</span></div>
+    <div class="field__body">
+      <div class="new"><div class="label">Proposed</div>
+        <div class="chips">
+          <span class="chip">Website design</span><span class="chip">Website development</span><span class="chip">WordPress</span><span class="chip">Responsive design</span><span class="chip">Figma</span><span class="chip">HTML5</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+          <span class="chip chip--new">Google My Business</span><span class="chip chip--new">Local SEO</span><span class="chip chip--new">Landing page design</span><span class="chip chip--new">CRM setup</span><span class="chip chip--new">Marketing automation</span>
+        </div>
+      </div>
+      <div class="now"><div class="label">Remove</div>
+        <div class="chips"><span class="chip chip--off">PSD to HTML</span><span class="chip chip--off">PHP</span><span class="chip chip--off">Elementor Pro</span><span class="chip chip--off">Elementor</span><span class="chip chip--off">WooCommerce</span><span class="chip chip--off">Web design</span><span class="chip chip--off">Web development</span><span class="chip chip--off">Website customization</span><span class="chip chip--off">Wordpress theme customization</span></div>
+      </div>
+      <div class="why"><strong>Why:</strong> These are the skills behind what Uplift sells. The removed ones are duplicates or old offers (store sites, PSD conversion). If Fiverr's list doesn't have one of the new skills, I'll pick the closest match.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">Education and certification <small>Profile › Education, Certifications</small></div><span class="field__tag">Fix</span></div>
+    <div class="field__body">
+      <div class="now"><div class="label">Now</div><div class="text">Education: Khulna polytecnic Instiute · B.Sc. Degree. computer science · Bangladesh, Graduated 2020
+Certification: Soft-Tech It WORDPRESS WEBSITE DESIGN &amp; DEVELOPMET · 2020</div></div>
+      <div class="new"><div class="label">Proposed</div><div class="text">Education: Ahsanullah Institute of Technical and Vocational Education and Training (AITVET) · Diploma in Engineering · Electrical · Bangladesh, Graduated 2023
+Certification: Soft-Tech IT · WordPress Website Design &amp; Development · 2020</div></div>
+      <div class="why"><strong>Why:</strong> The old education entry was wrong; you studied at AITVET, not Khulna. The full name is the one AITVET uses for itself. AITVET's diplomas are BTEB "Diploma in Engineering" courses, so the title is that, with Electrical as the subject. The certification is unchanged except for the spelling. If Fiverr makes you pick the institute from a list and AITVET isn't there, type the name in.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">Featured clients, portfolio <small>Profile</small></div><span class="field__tag field__tag--keep">Keep for now</span></div>
+    <div class="field__body">
+      <div class="why">Keep nuvo and the Oracare dental site. Once there's a contractor website to show, add it here, labeled "Sample" if it's a demo, the same way the site does.</div>
+    </div>
+  </div>
+
+  <!-- ================= GIG ================= -->
+  <h2 class="section-title">2. The gig (the one with 81 reviews)</h2>
+  <p class="section-sub">My Business › Gigs › "develop and design wordpress website with elementor pro" › Edit. The reviews and the category stay.</p>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">Gig title <small>Overview › Gig title</small></div><span class="field__tag">Rewrite</span></div>
+    <div class="field__body">
+      <div class="now"><div class="label">Now</div><div class="text">I will develop and design wordpress website with elementor pro</div></div>
+      <div class="new"><div class="label">Proposed <span class="count" data-limit="80"></span></div><div class="text">I will build a website and marketing system for contractors</div></div>
+      <div class="why"><strong>Why:</strong> It's the same offer as the site's headline. "Elementor pro" talks to developers, not contractors. Fiverr allows 80 characters including "I will". The site links to your profile, not to this gig, so even if the gig's web address changes, nothing on the site breaks.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">Category and tags <small>Overview › Category, Search tags</small></div><span class="field__tag">Tags only</span></div>
+    <div class="field__body">
+      <div class="now"><div class="label">Now</div><div class="chips"><span class="chip chip--off">Elementor pro</span><span class="chip chip--off">Elementor</span><span class="chip chip--off">Website design</span><span class="chip chip--off">Wordpress website</span><span class="chip chip--off">Elementor website</span></div></div>
+      <div class="new"><div class="label">Proposed (5 tags, 20 characters each at most)</div><div class="chips"><span class="chip chip--new">contractor website</span><span class="chip chip--new">home service website</span><span class="chip chip--new">roofing website</span><span class="chip chip--new">plumber website</span><span class="chip chip--new">wordpress website</span></div></div>
+      <div class="why">The category stays Programming &amp; Tech › Website Development › WordPress, which is safest for the reviews. Under "Website features", untick the store items (Payment, Shipping, Inventory, Forum). Under "Plugins", untick the ones you don't use (ClickBank, Opencart, GetResponse).</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">Pricing <small>Pricing › "Offer packages" off (one price)</small></div><span class="field__tag">Rewrite</span></div>
+    <div class="field__body">
+      <div class="now"><div class="label">Now</div><div class="text">Basic "Starter – starts at $350" $355 · 1 page · 5 days
+Standard "Business website – starts at $950" $950 · 5 pages · 14 days
+Premium "Pro: website – starts at $1250" $1,250 · 10 pages · 30 days</div></div>
+      <div class="new"><div class="label">Approved: one price</div>
+        <div class="pkgs">
+          <div class="pkg pkg--pop">
+            <h4>Website + Google setup</h4><div class="price">$100 <small>/ month</small></div>
+            <div class="label"><span>Description</span><span class="count" data-limit="100"></span></div>
+            <div class="text">Premium website, missed call text back, Google profile setup and optimization, 5-star review funnel</div>
+            <dl><dt>Delivery</dt><dd>10 days</dd><dt>Pages</dt><dd>5</dd><dt>Revisions</dt><dd>3</dd></dl>
+          </div>
+        </div>
+      </div>
+      <div class="why">Jafar, 2026-11-29: one price for now, $100, with no social media management. Google Business Profile management and Pro (SEO) aren't on Fiverr for now.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">Description <small>Description &amp; FAQ › Briefly describe your gig</small></div><span class="field__tag">Rewrite</span></div>
+    <div class="field__body">
+      <div class="now"><div class="label">Now (start)</div><div class="text">Are you looking for a professional Wordpress web developer to build a website using elementor pro which will grow your business?
+
+You are in right place. I have 5+ years of experience working with elementor pro… I already developed 200+ Wordpress sites… Here's what I offer: No bloated templates… W3C validated clean code… Why me? … Still in confusion? Just give me a try. I hope you will not be disappointed</div></div>
+      <div class="new"><div class="label">Proposed <span class="count" data-limit="1200"></span></div><div class="text">Hey there! If you do good work and want to grow your business, you're in the right place.
+
+We build websites and marketing systems that help contractors get more business in a simple, affordable way. We help make your business more visible on Google, look more professional online, and build its reputation with automated Google review requests.
+
+Our services include:
+✅ Premium website that turns new inquiries into text conversations sent straight to your phone.
+✅ Missed-call text-back and automated follow-ups for leads and customers.
+✅ Google Business Profile setup and optimization.
+✅ 5-Star Magic Review Funnel to help generate more Google reviews automatically.
+✅ One-click referral and repeat-customer campaigns.
+✅ Contractor app (CRM) for leads, customers, messages, quotes, appointments, jobs, invoices, and payments.
+
+I build your website myself, and my team handles the marketing systems. We set everything up, show you how it works, and help whenever you need us. No extra staff or tech headaches. You focus on your business.
+
+Live in 7–10 days. Questions? Message me first.</div></div>
+      <div class="why"><strong>Why:</strong> Your text from Draft.md, matched to the one $100 price: no social media line, Google profile "setup and optimization" (no management), "visible on Google" (no social media), and "Questions?" because there are no packages.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">FAQ <small>Description &amp; FAQ › Frequently asked questions</small></div><span class="field__tag">Rewrite</span></div>
+    <div class="field__body">
+      <div class="now"><div class="label">Now</div><div class="text">What are the initial requirements to begin? · Do you provide after-sale support…? · How long does after-sale support last? · What kind of support do you offer…? · Will I be able to update my website's content on my own? · What if I don't have content prepared…?</div></div>
+      <div class="new"><div class="label">Proposed (answers taken from the site's FAQ, shortened)</div>
+        <div class="faq"><div class="q">Do I need to change how I run my business?</div><div class="text">No. You keep using your phone like you always have. The system runs in the background and helps you follow up faster without extra work.</div></div>
+        <div class="faq"><div class="q">Can people find my website on Google?</div><div class="text">Yes, the right way. Your site gets proper on-page SEO, service pages and location pages, so Google understands what you do and where you work. Review requests help too, because Google reviews are a big part of local rankings.</div></div>
+        <div class="faq"><div class="q">Why spend on a website when word of mouth already brings work?</div><div class="text">If each customer brings in about $500 a year, just 2–4 new customers from your website pay for it. It also makes referrals easier, lets you run ads later, and wins bigger clients who value professionalism.</div></div>
+        <div class="faq"><div class="q">What do you need from me to start?</div><div class="text">Your business details: the services you offer, the areas you serve, your logo and photos of your work. No photos or text yet? We'll start with placeholders you can swap later.</div></div>
+        <div class="faq"><div class="q">Who does the work?</div><div class="text">I build your website myself. Your Google Business Profile and review setup are handled by specialists on my team, each focused on one job.</div></div>
+        <div class="faq"><div class="q">What happens after delivery?</div><div class="text">We show you how everything works so you can start booking jobs right away. After that, we keep it running and help whenever you need us.</div></div>
+      </div>
+      <div class="why"><strong>Why:</strong> The same questions and answers as the site, so nothing contradicts. The old FAQ asked for cPanel logins up front, which sounds technical and scary to a contractor.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field__head"><div class="field__where">Gallery images <small>Gallery › images (1280 × 769)</small></div><span class="field__tag">Replace</span></div>
+    <div class="field__body">
+      <div class="now"><div class="label">Now</div><div class="text">A stock photo of a man pointing, with "Meet Elementor Pro expert · Convert or clone any website".</div></div>
+      <div class="new"><div class="label">Proposed: what each image shows (I'll design them after you approve the text)</div>
+        <div class="gallery">
+          <div class="shot"><b>1 · Cover</b>Dark green background, the logo mark, and the headline "Websites &amp; marketing systems for contractors &amp; home service pros". Beside it, the site's sample phone screen with a missed call text back, labeled "Sample".</div>
+          <div class="shot"><b>2 · The website</b>A sample roofing website on a laptop and a phone, labeled "Sample", with three short points: built for you, found on Google, leads go to your phone.</div>
+          <div class="shot"><b>3 · How it works</b>The site's three steps: a 15-minute call, we build your system, it goes live, with "Live in 7–10 days".</div>
+        </div>
+      </div>
+      <div class="why"><strong>Why:</strong> No person in any image. The site's rule is no photos of you, and a stock face looks like you. "Clone any website" doesn't fit Uplift. These images use the site's own green look and its sample screens.</div>
+    </div>
+  </div>
+
+  <footer>Draft written 2026-11-29 · Source of truth for the offer: the homepage copy in src/data/data.js · Notes: docs/plans/fiverr-profile/fiverr-current.md</footer>
+</main>
+
+<script>
+document.querySelectorAll(".count[data-limit]").forEach(function (el) {
+  var text = el.closest(".new, .pkg").querySelector(".text").textContent.trim();
+  var limit = Number(el.dataset.limit);
+  el.textContent = text.length + " / " + limit + " characters";
+  if (text.length > limit) el.classList.add("count--over");
+});
+</script>
+</body>
+</html>
