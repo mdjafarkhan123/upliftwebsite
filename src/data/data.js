@@ -1106,7 +1106,7 @@ export const legalPages = {
         title: "Data deletion",
         description:
             "How to get a copy of your information or have it deleted, whether you're a customer of a business that uses Uplift Contractor, someone who messaged a business on Facebook, or a business on our platform.",
-        eyebrow: "Legal · Last updated 28 October 2026",
+        eyebrow: "Legal · Last updated 30 November 2026",
         path: "/data-deletion",
         sections: [
             {
@@ -1123,6 +1123,11 @@ export const legalPages = {
                 id: "data-deletion-your-business-uses-uplift-contractor",
                 title: "Your business uses Uplift Contractor",
                 body: "<p>Owners and admins can do all of this themselves. Other team members can if you give them permission in Team access.</p>\n<ul><li><strong>Delete a customer.</strong> On the customer's page, open the <strong>⋯</strong> menu and choose <strong>Delete client</strong>. For 30 days you can bring them back from <strong>Recently Deleted</strong>, with everything as it was. After that they are deleted for good.</li><li><strong>Delete a customer at once,</strong> when they asked you to. In the same box, press <strong>They asked us to delete their information</strong> and type the customer's name to confirm. This can't be undone, and you get a receipt to send them.</li><li><strong>Delete a conversation.</strong> In the inbox, open the conversation's <strong>⋯</strong> menu and choose <strong>Delete conversation</strong>. It's gone for your whole team and can't be undone. The customer keeps their own copy on their phone, in their email or on Facebook.</li><li><strong>Give a customer a copy.</strong> On the customer's page, open the <strong>⋯</strong> menu and choose <strong>Download client data</strong>.</li><li><strong>Download everything.</strong> Settings → Data &amp; privacy → <strong>Export all business data</strong> (owner only). We email you a link when the package is ready.</li><li><strong>Disconnect your Facebook Page.</strong> Settings → Communications → Messenger → <strong>Disconnect</strong>. Messages stop and we erase the Page's key at once. To remove us from Facebook as well: Facebook Settings → Business Integrations → Uplift Contractor → Remove.</li></ul>\n<p>Invoices and payments stay after any delete, because tax law says you must keep them.</p>",
+            },
+            {
+                id: "data-deletion-delete-your-uplift-app-account",
+                title: "Delete your Uplift app account",
+                body: '<p>This is for anyone who signs in to the Uplift Contractor app or website: business owners and their team members.</p>\n<ol><li>Email <a href="mailto:info@upliftcontractor.com">info@upliftcontractor.com</a> from the email address you sign in with, with the subject "Delete my account".</li><li>Or ask your business owner. They can remove you in Settings → Team: open your name, choose <strong>Deactivate</strong>, then <strong>Permanently remove</strong>.</li></ol>\n<p><strong>What we delete:</strong> your login, name, phone number and profile photo, within 30 days.</p>\n<p><strong>What stays:</strong> work you did for the business, such as jobs, notes, photos and time entries, stays with that business, because it belongs to their records. Invoices and payments stay because tax law says businesses must keep them.</p>',
             },
             {
                 id: "data-deletion-anything-else",
