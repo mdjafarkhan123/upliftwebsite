@@ -1061,13 +1061,13 @@ export const legalPages = {
         title: "Terms & Conditions",
         description:
             "The rules for using the Uplift Contractor website, platform and services.",
-        eyebrow: "Legal · Last updated 23 October 2026",
+        eyebrow: "Legal · Last updated 2 December 2026",
         path: "/terms",
         sections: [
             {
                 id: "terms-our-services-and-your-account",
                 title: "Our services and your account",
-                body: "<p>We build websites and provide a CRM, marketing and messaging tools for contractors and home service businesses. What you get, and what it costs, is set out in your order form, plan or agreement.</p>\n<p>Keep your account details accurate and your login private. You are responsible for what people on your team do in your account.</p>",
+                body: "<p>We build websites and provide a CRM, marketing and messaging tools for contractors and home service businesses. What you get, and what it costs, is set out in your order form, plan or agreement.</p>\n<p>Your Uplift support team can work in your account whenever needed, to set things up and fix problems for you. Anything they change is marked “Uplift support”, so you can always see what was done for you.</p>\n<p>Keep your account details accurate and your login private. You are responsible for what people on your team do in your account.</p>",
             },
             {
                 id: "terms-using-the-platform-fairly",
